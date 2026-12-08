@@ -31,7 +31,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y cmake libcurl4-openssl-dev libfontconfig1-dev libfreetype6-dev \
             libfribidi-dev libglpk-dev libharfbuzz-dev libjpeg-dev libpng-dev libtiff-dev \
-            libuv1-dev libwebp-dev libx11-dev libssl-dev libxml2-dev pandoc
+            libuv1-dev libwebp-dev libx11-dev libssl-dev libxml2-dev libgit2-dev libicu-dev zlib1g-dev pandoc
 
       - uses: r-lib/actions/setup-renv@v2
 
