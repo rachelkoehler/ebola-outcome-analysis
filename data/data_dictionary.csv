@@ -1,0 +1,75 @@
+file,layer,column,type,unit,description,missing_values,source
+data/raw/who_bvd_drc_snapshots.csv,raw (observational),report_id,string,,"WHO Disease Outbreak News identifier, e.g. DON632",,WHO Disease Outbreak News (per-row URL)
+data/raw/who_bvd_drc_snapshots.csv,raw (observational),data_as_of,date (YYYY-MM-DD),,"Date the figures refer to (""as of""), not the publication date",,WHO Disease Outbreak News (per-row URL)
+data/raw/who_bvd_drc_snapshots.csv,raw (observational),confirmed_cases,integer,people,"Cumulative laboratory-confirmed cases, DRC only",,WHO Disease Outbreak News (per-row URL)
+data/raw/who_bvd_drc_snapshots.csv,raw (observational),confirmed_deaths,integer,people,Cumulative deaths among confirmed cases,,WHO Disease Outbreak News (per-row URL)
+data/raw/who_bvd_drc_snapshots.csv,raw (observational),recoveries,integer,people,Cumulative recoveries among confirmed cases (definition not given by WHO),blank = not reported (not zero),WHO Disease Outbreak News (per-row URL)
+data/raw/who_bvd_drc_snapshots.csv,raw (observational),in_care,integer,people,Patients in isolation or treatment centres on that date,blank = not reported; only DON632 reports it,WHO Disease Outbreak News (per-row URL)
+data/raw/who_bvd_drc_snapshots.csv,raw (observational),source_url,URL,,Exact page or PDF the row was transcribed from,,
+data/raw/who_bvd_drc_snapshots.csv,raw (observational),source_type,string,,Official source vs third-party mirror,,
+data/raw/who_bvd_drc_snapshots.csv,raw (observational),accessed,date,,Date the source was accessed for transcription,,
+data/raw/who_bvd_drc_snapshots.csv,raw (observational),extraction_note,string,,"Where on the page the numbers came from, plus any discrepancy found during extraction",,
+data/raw/who_bvd_drc_health_workers.csv,raw (observational),source_url,URL,,Exact page or PDF the row was transcribed from,,
+data/raw/who_bvd_drc_health_workers.csv,raw (observational),source_type,string,,Official source vs third-party mirror,,
+data/raw/who_bvd_drc_health_workers.csv,raw (observational),accessed,date,,Date the source was accessed for transcription,,
+data/raw/who_bvd_drc_health_workers.csv,raw (observational),extraction_note,string,,"Where on the page the numbers came from, plus any discrepancy found during extraction",,
+data/raw/who_bvd_drc_provinces.csv,raw (observational),source_url,URL,,Exact page or PDF the row was transcribed from,,
+data/raw/who_bvd_drc_provinces.csv,raw (observational),source_type,string,,Official source vs third-party mirror,,
+data/raw/who_bvd_drc_provinces.csv,raw (observational),accessed,date,,Date the source was accessed for transcription,,
+data/raw/who_bvd_drc_provinces.csv,raw (observational),extraction_note,string,,"Where on the page the numbers came from, plus any discrepancy found during extraction",,
+data/raw/insp_drc_sitreps.csv,raw (observational),source_url,URL,,Exact page or PDF the row was transcribed from,,
+data/raw/insp_drc_sitreps.csv,raw (observational),source_type,string,,Official source vs third-party mirror,,
+data/raw/insp_drc_sitreps.csv,raw (observational),accessed,date,,Date the source was accessed for transcription,,
+data/raw/insp_drc_sitreps.csv,raw (observational),extraction_note,string,,"Where on the page the numbers came from, plus any discrepancy found during extraction",,
+data/raw/who_bvd_drc_health_workers.csv,raw (observational),report_id,string,,WHO DON identifier,,WHO Disease Outbreak News (per-row URL)
+data/raw/who_bvd_drc_health_workers.csv,raw (observational),data_as_of,date,,Date the health-worker figures refer to,,WHO Disease Outbreak News (per-row URL)
+data/raw/who_bvd_drc_health_workers.csv,raw (observational),hcw_cases,integer,people,Cumulative confirmed infections among health and care workers,,WHO Disease Outbreak News (per-row URL)
+data/raw/who_bvd_drc_health_workers.csv,raw (observational),hcw_deaths,integer,people,Cumulative deaths among infected health workers,blank = not reported,WHO Disease Outbreak News (per-row URL)
+data/raw/who_bvd_drc_health_workers.csv,raw (observational),hcw_recoveries,integer,people,Cumulative recoveries among infected health workers,blank = not reported,WHO Disease Outbreak News (per-row URL)
+data/raw/who_bvd_drc_provinces.csv,raw (observational),report_id,string,,WHO DON identifier,,WHO Disease Outbreak News (per-row URL)
+data/raw/who_bvd_drc_provinces.csv,raw (observational),data_as_of,date,,Date the provincial figures refer to,,WHO Disease Outbreak News (per-row URL)
+data/raw/who_bvd_drc_provinces.csv,raw (observational),province,string,,"Province (Ituri, Nord-Kivu, Haut-Uele, Tshopo)",,WHO Disease Outbreak News (per-row URL)
+data/raw/who_bvd_drc_provinces.csv,raw (observational),confirmed_cases,integer,people,Cumulative confirmed cases in the province,,WHO Disease Outbreak News (per-row URL)
+data/raw/who_bvd_drc_provinces.csv,raw (observational),confirmed_deaths,integer,people,Cumulative confirmed deaths in the province,,WHO Disease Outbreak News (per-row URL)
+data/raw/insp_drc_sitreps.csv,raw (observational),sitrep,integer,,INSP situation report number,,"INSP / DRC Ministry of Health daily situation report, French (per-row URL)"
+data/raw/insp_drc_sitreps.csv,raw (observational),report_date,date,,Reporting date of the situation report,,"INSP / DRC Ministry of Health daily situation report, French (per-row URL)"
+data/raw/insp_drc_sitreps.csv,raw (observational),confirmed_cases,integer,people,"National cumulative confirmed cases (""cas confirmés"")",blank = not extracted,"INSP / DRC Ministry of Health daily situation report, French (per-row URL)"
+data/raw/insp_drc_sitreps.csv,raw (observational),confirmed_deaths,integer,people,"National cumulative confirmed deaths (""décès confirmés"")",blank = not extracted,"INSP / DRC Ministry of Health daily situation report, French (per-row URL)"
+data/raw/insp_drc_sitreps.csv,raw (observational),recoveries,integer,people,"Cumulative recoveries (""cumul des guéris"")",blank = not reported/not extracted,"INSP / DRC Ministry of Health daily situation report, French (per-row URL)"
+data/raw/insp_drc_sitreps.csv,raw (observational),in_isolation,integer,people,"""Patients en isolement/CTE"". May include suspected cases (see report 55)",blank = not extracted,"INSP / DRC Ministry of Health daily situation report, French (per-row URL)"
+data/raw/insp_drc_sitreps.csv,raw (observational),deaths_24h,integer,people,Confirmed deaths reported in the previous 24h,,"INSP / DRC Ministry of Health daily situation report, French (per-row URL)"
+data/raw/insp_drc_sitreps.csv,raw (observational),community_deaths_24h,integer,people,"Of those, community deaths (outside a health facility; confirmed by post-mortem swab)",,"INSP / DRC Ministry of Health daily situation report, French (per-row URL)"
+data/raw/insp_drc_sitreps.csv,raw (observational),cte_deaths_24h,integer,people,"Of those, deaths in an Ebola treatment centre (CTE)",,"INSP / DRC Ministry of Health daily situation report, French (per-row URL)"
+data/raw/insp_drc_sitreps.csv,raw (observational),new_cases_24h,integer,people,New confirmed cases in the previous 24h,,"INSP / DRC Ministry of Health daily situation report, French (per-row URL)"
+data/raw/insp_drc_sitreps.csv,raw (observational),new_recoveries_24h,integer,people,New recoveries in the previous 24h,blank = not extracted,"INSP / DRC Ministry of Health daily situation report, French (per-row URL)"
+data/processed/observational/who_outcome_metrics.csv,processed (observational),resolved,numeric,people,deaths + recoveries,NA where an input was not reported,derived: compute_outcome_metrics()
+data/processed/observational/who_outcome_metrics.csv,processed (observational),unresolved,numeric,people,confirmed cases - deaths - recoveries,NA where an input was not reported,derived: compute_outcome_metrics()
+data/processed/observational/who_outcome_metrics.csv,processed (observational),unaccounted,numeric,people,unresolved - in_care (only where in_care is reported),NA where an input was not reported,derived: compute_outcome_metrics()
+data/processed/observational/who_outcome_metrics.csv,processed (observational),pct_resolved,numeric,proportion,resolved / confirmed cases,NA where an input was not reported,derived: compute_outcome_metrics()
+data/processed/observational/who_outcome_metrics.csv,processed (observational),pct_unresolved,numeric,proportion,unresolved / confirmed cases,NA where an input was not reported,derived: compute_outcome_metrics()
+data/processed/observational/who_outcome_metrics.csv,processed (observational),crude_cfr,numeric,proportion,deaths / confirmed cases,NA where an input was not reported,derived: compute_outcome_metrics()
+data/processed/observational/who_outcome_metrics.csv,processed (observational),resolved_cfr,numeric,proportion,deaths / (deaths + recoveries),NA where an input was not reported,derived: compute_outcome_metrics()
+data/processed/observational/who_outcome_metrics.csv,processed (observational),cfr_lower_bound,numeric,proportion,deaths / cases (all unresolved survive),NA where an input was not reported,derived: compute_outcome_metrics()
+data/processed/observational/who_outcome_metrics.csv,processed (observational),cfr_upper_bound,numeric,proportion,(deaths + unresolved) / cases (all unresolved die),NA where an input was not reported,derived: compute_outcome_metrics()
+data/processed/observational/who_outcome_metrics.csv,processed (observational),resolved_cfr_lo,numeric,proportion,Lower 95% Wilson limit of resolved CFR (sampling error only),NA where an input was not reported,derived: compute_outcome_metrics()
+data/processed/observational/who_outcome_metrics.csv,processed (observational),resolved_cfr_hi,numeric,proportion,Upper 95% Wilson limit of resolved CFR,NA where an input was not reported,derived: compute_outcome_metrics()
+data/processed/observational/cfr_sensitivity_grid.csv,processed (observational),p_care,proportion,,Assumed share of in-care patients (2 Dec) who die,,derived: sensitivity_grid()
+data/processed/observational/cfr_sensitivity_grid.csv,processed (observational),p_unacc,proportion,,Assumed share of unaccounted-for patients who die,,derived: sensitivity_grid()
+data/processed/observational/cfr_sensitivity_grid.csv,processed (observational),cfr,proportion,,Implied final CFR,,derived: sensitivity_grid()
+data/processed/synthetic/simulation_summary.csv,processed (SYNTHETIC),mechanism,,,"Loss-to-follow-up mechanism: none, MCAR, MAR, MNAR",,derived: summarise_monte_carlo() on simulated cohorts
+data/processed/synthetic/simulation_summary.csv,processed (SYNTHETIC),analysis_date,,date,Date the analyst looks at the data,,derived: summarise_monte_carlo() on simulated cohorts
+data/processed/synthetic/simulation_summary.csv,processed (SYNTHETIC),estimator,,,CFR estimator,,derived: summarise_monte_carlo() on simulated cohorts
+data/processed/synthetic/simulation_summary.csv,processed (SYNTHETIC),n_reps,,count,Monte Carlo replicates,,derived: summarise_monte_carlo() on simulated cohorts
+data/processed/synthetic/simulation_summary.csv,processed (SYNTHETIC),mean_truth,,proportion,True population CFR (0.5),,derived: summarise_monte_carlo() on simulated cohorts
+data/processed/synthetic/simulation_summary.csv,processed (SYNTHETIC),mean_unresolved,,proportion,Average share of patients unresolved at analysis,,derived: summarise_monte_carlo() on simulated cohorts
+data/processed/synthetic/simulation_summary.csv,processed (SYNTHETIC),bias,,proportion,Mean (estimate - truth),,derived: summarise_monte_carlo() on simulated cohorts
+data/processed/synthetic/simulation_summary.csv,processed (SYNTHETIC),mcse_bias,,proportion,Monte Carlo standard error of the bias,,derived: summarise_monte_carlo() on simulated cohorts
+data/processed/synthetic/simulation_summary.csv,processed (SYNTHETIC),rel_bias,,proportion,bias / truth,,derived: summarise_monte_carlo() on simulated cohorts
+data/processed/synthetic/simulation_summary.csv,processed (SYNTHETIC),emp_se,,proportion,Empirical SE of the estimate across replicates,,derived: summarise_monte_carlo() on simulated cohorts
+data/processed/synthetic/simulation_summary.csv,processed (SYNTHETIC),rmse,,proportion,Root mean squared error,,derived: summarise_monte_carlo() on simulated cohorts
+data/processed/synthetic/simulation_summary.csv,processed (SYNTHETIC),coverage,,proportion,Share of nominal 95% CIs containing the truth,,derived: summarise_monte_carlo() on simulated cohorts
+data/processed/synthetic/parameter_sensitivity_summary.csv,processed (SYNTHETIC),p_lost,numeric,,Assumed loss-to-follow-up rate,,derived: summarise_parameter_sensitivity()
+data/processed/synthetic/parameter_sensitivity_summary.csv,processed (SYNTHETIC),delay_recovery,numeric,,Assumed mean recovery reporting delay (days),,derived: summarise_parameter_sensitivity()
+data/processed/synthetic/parameter_sensitivity_summary.csv,processed (SYNTHETIC),bias,numeric,,Mean (estimate - truth),,derived: summarise_parameter_sensitivity()
+data/processed/synthetic/parameter_sensitivity_summary.csv,processed (SYNTHETIC),mcse_bias,numeric,,Monte Carlo SE of bias,,derived: summarise_parameter_sensitivity()
+data/processed/synthetic/parameter_sensitivity_summary.csv,processed (SYNTHETIC),coverage,numeric,,95% CI coverage,,derived: summarise_parameter_sensitivity()

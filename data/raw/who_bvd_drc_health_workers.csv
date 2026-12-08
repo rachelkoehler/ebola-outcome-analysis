@@ -1,0 +1,6 @@
+report_id,data_as_of,hcw_cases,hcw_deaths,hcw_recoveries,source_url,source_type,accessed,extraction_note
+DON606,2026-06-06,16,,,https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON606,WHO Disease Outbreak News (official),2026-12-07,Health and care worker confirmed cases/deaths/recoveries stated in the DON text
+DON612,2026-07-01,102,25,,https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON612,WHO Disease Outbreak News (official),2026-12-07,Health and care worker confirmed cases/deaths/recoveries stated in the DON text
+DON613,2026-07-15,119,36,61,https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON613,WHO Disease Outbreak News (official),2026-12-07,Health and care worker confirmed cases/deaths/recoveries stated in the DON text
+DON614,2026-07-30,151,44,68,https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON614,WHO Disease Outbreak News (official),2026-12-07,Health and care worker confirmed cases/deaths/recoveries stated in the DON text
+DON615,2026-08-09,155,45,68,https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON615,WHO Disease Outbreak News (official),2026-12-07,Health and care worker confirmed cases/deaths/recoveries stated in the DON text
