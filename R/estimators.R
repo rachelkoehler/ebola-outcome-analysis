@@ -9,7 +9,7 @@
 #' @param d Output of [simulate_cohort()] (needs an `event` column).
 #' @param conf Confidence level.
 #' @return One-row tibble: `estimator`, `estimate`, `lower`, `upper`.
-#' @export
+#' @noRd
 est_crude <- function(d, conf = 0.95) {
   x <- sum(d$event == 1)
   n <- nrow(d) # everyone, resolved or not
@@ -21,7 +21,7 @@ est_crude <- function(d, conf = 0.95) {
 #' CFR among patients with a documented outcome
 #'
 #' @inheritParams est_crude
-#' @export
+#' @noRd
 est_resolved <- function(d, conf = 0.95) {
   x <- sum(d$event == 1)
   n <- sum(d$event %in% 1:2) # only ppl who died or recovered
@@ -37,7 +37,7 @@ est_resolved <- function(d, conf = 0.95) {
 #'
 #' @inheritParams est_crude
 #' @param horizon Days after notification to read off the death curve.
-#' @export
+#' @noRd
 est_aalen_johansen <- function(d, horizon = 60, conf = 0.95) {
   # you either die or recover, not both. unresolved ppl are censored -
   # we use the time we DID see them instead of tossing them or assuming they lived
@@ -65,7 +65,7 @@ est_aalen_johansen <- function(d, horizon = 60, conf = 0.95) {
 #' @inheritParams est_crude
 #' @param m Number of imputations.
 #' @param analysis_date For days since notification.
-#' @export
+#' @noRd
 est_multiple_imputation <- function(d, m = 10, conf = 0.95,
                                     analysis_date = max(d$notif_date)) {
   dat <- data.frame(
@@ -95,7 +95,7 @@ est_multiple_imputation <- function(d, m = 10, conf = 0.95,
 #' @param u Within-imputation variances.
 #' @param conf Confidence level.
 #' @return List: `estimate`, `se`, `df`, `lower`, `upper`.
-#' @export
+#' @noRd
 rubin_pool <- function(q, u, conf = 0.95) {
   m <- length(q)
   qbar <- mean(q)
@@ -111,8 +111,11 @@ rubin_pool <- function(q, u, conf = 0.95) {
 
 #' Apply every estimator to one cohort
 #'
-#' @inheritParams est_multiple_imputation
-#' @param horizon Passed to [est_aalen_johansen()].
+#' @param d Output of [simulate_cohort()] (needs an `event` column).
+#' @param analysis_date Date of analysis (used by the imputation model).
+#' @param horizon Days of follow-up for the survival estimate.
+#' @param m Number of imputations.
+#' @return Tibble, one row per estimator: `estimator`, `estimate`, `lower`, `upper`.
 #' @export
 estimate_all <- function(d, analysis_date = max(d$notif_date), horizon = 60, m = 10) {
   dplyr::bind_rows(
@@ -127,9 +130,10 @@ estimate_all <- function(d, analysis_date = max(d$notif_date), horizon = 60, m =
 #'
 #' Resample patients with replacement.
 #'
-#' @inheritParams est_crude
+#' @param d Output of [simulate_cohort()] (needs an `event` column).
+#' @param conf Confidence level.
 #' @param R Number of bootstrap reps.
-#' @param horizon Passed to [est_aalen_johansen()].
+#' @param horizon Days of follow-up for the survival estimate.
 #' @param seed Optional seed.
 #' @return Tibble: `estimator`, `estimate`, `perc_lower`, `perc_upper`,
 #'   `bca_lower`, `bca_upper`, `boot_se`.

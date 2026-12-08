@@ -1,10 +1,6 @@
 # reading + checking the WHO numbers
 # each row = one WHO Disease Outbreak News (DON) report, cumulative confirmed counts, DRC only
 
-#' Path to the WHO snapshot file
-#' @export
-who_snapshot_path <- function() raw_path("who_bvd_drc_snapshots.csv")
-
 #' Read WHO Disease Outbreak News snapshots
 #'
 #' Cumulative confirmed cases, deaths, recoveries and patients in care.
@@ -13,7 +9,7 @@ who_snapshot_path <- function() raw_path("who_bvd_drc_snapshots.csv")
 #' @param path CSV path. Defaults to the bundled file.
 #' @return Tibble sorted by `data_as_of`.
 #' @export
-read_who_snapshots <- function(path = who_snapshot_path()) {
+read_who_snapshots <- function(path = raw_path("who_bvd_drc_snapshots.csv")) {
   readr::read_csv(
     path,
     # set col types myself so nothing gets guessed wrong

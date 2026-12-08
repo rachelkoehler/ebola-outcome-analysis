@@ -9,7 +9,7 @@
 #' override.
 #'
 #' @return Absolute path to the repository root.
-#' @export
+#' @noRd
 project_root <- function() {
   # manual override wins (handy in quarto, which runs from the report's folder)
   root <- getOption("bvdmortality.root")
@@ -27,27 +27,18 @@ project_root <- function() {
   }
 }
 
-#' Paths to project files
-#'
-#' @param ... Path pieces.
-#' @return Absolute path(s).
-#' @name project_paths
-NULL
-
-#' @rdname project_paths
-#' @export
+# shortcuts to the main folders
+#' @noRd
 raw_path <- function(...) file.path(project_root(), "data", "raw", ...)
 
-#' @rdname project_paths
-#' @export
+#' @noRd
 processed_path <- function(...) file.path(project_root(), "data", "processed", ...)
 
-#' @rdname project_paths
-#' @export
+#' @noRd
 figure_path <- function(...) file.path(project_root(), "figures", ...)
 
 #' Is the repo's data available? (FALSE inside R CMD check)
-#' @export
+#' @noRd
 has_project_data <- function() {
   !inherits(try(project_root(), silent = TRUE), "try-error")
 }
@@ -57,7 +48,7 @@ has_project_data <- function() {
 #' @param x Data frame.
 #' @param kind "observational" or "synthetic" - kept in separate folders on purpose.
 #' @param file File name.
-#' @export
+#' @noRd
 write_processed <- function(x, kind = c("observational", "synthetic"), file) {
   # kind forces you to say which folder - real data and fake data never mix
   kind <- match.arg(kind)

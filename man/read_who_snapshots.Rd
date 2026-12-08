@@ -4,7 +4,7 @@
 \alias{read_who_snapshots}
 \title{Read WHO Disease Outbreak News snapshots}
 \usage{
-read_who_snapshots(path = who_snapshot_path())
+read_who_snapshots(path = raw_path("who_bvd_drc_snapshots.csv"))
 }
 \arguments{
 \item{path}{CSV path. Defaults to the bundled file.}

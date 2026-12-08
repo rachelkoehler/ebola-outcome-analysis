@@ -22,7 +22,7 @@ plain_estimator <- c(
 
 #' ggplot2 theme used for all project figures
 #' @param base_size Base font size.
-#' @export
+#' @noRd
 theme_bvd <- function(base_size = 11) {
   ggplot2::theme_minimal(base_size = base_size) +
     ggplot2::theme(
@@ -166,70 +166,6 @@ plot_missingness <- function(miss) {
     theme_bvd() + ggplot2::theme(panel.grid = ggplot2::element_blank())
 }
 
-#' Figure 5: Monte Carlo bias by estimator and missing-data mechanism
-#' @param mc_summary Output of [summarise_monte_carlo()].
-#' @export
-plot_simulation_bias <- function(mc_summary) {
-  # nicer labels + fixed order
-  d <- mc_summary |>
-    dplyr::mutate(
-      mechanism = factor(.data$mechanism, c("none", "MCAR", "MAR", "MNAR"),
-                         c("No loss", "MCAR", "MAR", "MNAR")),
-      when = factor(format(.data$analysis_date, "Analysis on %d %b"),
-                    unique(format(sort(.data$analysis_date), "Analysis on %d %b"))),
-      estimator = factor(plain_estimator[.data$estimator], plain_estimator)
-    )
-  ggplot2::ggplot(d, ggplot2::aes(.data$bias, .data$mechanism, colour = .data$estimator)) +
-    # 0 = no bias. dots = mean bias, bars = MC 95% interval. dodge so they don't overlap
-    ggplot2::geom_vline(xintercept = 0, colour = pal[["ink2"]]) +
-    ggplot2::geom_errorbar(ggplot2::aes(xmin = .data$bias - 1.96 * .data$mcse_bias,
-                                        xmax = .data$bias + 1.96 * .data$mcse_bias),
-                           width = 0, orientation = "y", linewidth = 0.8,
-                            position = ggplot2::position_dodge(width = 0.7)) +
-    ggplot2::geom_point(size = 2.6, position = ggplot2::position_dodge(width = 0.7)) +
-    ggplot2::facet_wrap(~when) +
-    ggplot2::scale_colour_manual(values = stats::setNames(unname(estimator_colours), plain_estimator)) +
-    ggplot2::scale_x_continuous(labels = function(x) paste0(ifelse(x > 0, "+", ""), round(100 * x), " pts")) +
-    ggplot2::guides(colour = ggplot2::guide_legend(nrow = 2)) +
-    ggplot2::labs(title = "Bias of CFR estimators under incomplete follow-up",
-                  subtitle = "Estimate minus true CFR, mean over replicates (bars: Monte Carlo 95% interval)",
-                  x = "Bias (percentage points)", y = NULL, caption = sim_caption) +
-    theme_bvd() + ggplot2::theme(panel.grid.major.x = ggplot2::element_line(colour = "#ececec"),
-                                 panel.grid.major.y = ggplot2::element_blank(),
-                                 plot.title.position = "plot", plot.caption.position = "plot")
-}
-
-#' Figure 6: sensitivity of the final CFR to assumptions
-#' @param sens Output of [cfr_sensitivity()].
-#' @param lag_sens Output of [lagged_cfr()] for one report and many lags.
-#' @param observed Named numeric vector of reference CFRs to mark.
-#' @export
-plot_sensitivity <- function(sens, lag_sens, observed) {
-  # A: final CFR if p of the unresolved die. dashed = crude + resolved for reference
-  p1 <- ggplot2::ggplot(sens, ggplot2::aes(.data$p_death, .data$cfr)) +
-    ggplot2::geom_line(colour = pal[["blue"]], linewidth = 1) +
-    ggplot2::geom_hline(yintercept = observed, colour = pal[["ink2"]], linetype = "dashed") +
-    ggplot2::annotate("text", x = 0.02, y = observed, label = names(observed), hjust = 0,
-                      vjust = -0.5, size = 3.1, colour = pal[["ink2"]]) +
-    ggplot2::scale_x_continuous(labels = scales::label_percent()) +
-    ggplot2::scale_y_continuous(labels = scales::label_percent(), limits = c(0.4, 0.75)) +
-    ggplot2::labs(title = "A. If unresolved patients die at rate p",
-                  x = "Assumed % of unresolved patients who die", y = "Final CFR") +
-    theme_bvd()
-  # B: lagged CFR across different lags. same y axis as A
-  p2 <- ggplot2::ggplot(lag_sens, ggplot2::aes(.data$lag_days, .data$lagged_cfr)) +
-    ggplot2::geom_line(colour = pal[["orange"]], linewidth = 1) +
-    ggplot2::geom_point(colour = pal[["orange"]], size = 2) +
-    ggplot2::scale_y_continuous(labels = scales::label_percent(), limits = c(0.4, 0.75)) +
-    ggplot2::labs(title = "B. Delay-adjusted CFR by assumed lag",
-                  x = "Lag from notification to death (days)", y = NULL) +
-    theme_bvd()
-  patchwork::wrap_plots(p1, p2) +
-    patchwork::plot_annotation(
-      title = "How much does the 2 December CFR depend on assumptions?",
-      caption = who_caption, theme = theme_bvd())
-}
-
 #' Figure 7: cumulative incidence of death and recovery in a synthetic cohort
 #' @param d Output of [simulate_cohort()].
 #' @param horizon Maximum days shown.
@@ -262,12 +198,12 @@ plot_cumulative_incidence <- function(d, horizon = 60) {
     theme_bvd()
 }
 
-#' Save a ggplot/patchwork figure
+#' Save a ggplot figure
 #' @param plot Plot object.
 #' @param file Output path (PNG).
 #' @param width,height Inches.
 #' @return The file path (for targets' `format = "file"`).
-#' @export
+#' @noRd
 save_figure <- function(plot, file, width = 8, height = 5) {
   dir.create(dirname(file), showWarnings = FALSE, recursive = TRUE)
   # return the path so targets can track the file
@@ -296,26 +232,6 @@ plot_hcw_comparison <- function(comp) {
     ggplot2::labs(title = "Health workers were less likely to die than other patients",
                   subtitle = "Same gap on both definitions. WHO stopped reporting health-worker outcomes after mid-August",
                   x = NULL, y = "Case fatality ratio", caption = who_caption) +
-    theme_bvd()
-}
-
-#' Figure 9: crude CFR by province
-#' @param prov Output of [province_metrics()].
-#' @export
-plot_province_cfr <- function(prov) {
-  # biggest 4 provinces only - the rest have too few cases to say much
-  ggplot2::ggplot(prov, ggplot2::aes(.data$data_as_of, .data$crude_cfr, colour = .data$province)) +
-    ggplot2::geom_ribbon(ggplot2::aes(ymin = .data$cfr_lo, ymax = .data$cfr_hi, fill = .data$province),
-                         alpha = 0.15, colour = NA) +
-    ggplot2::geom_line(linewidth = 0.9) +
-    ggplot2::geom_point(size = 2.2) +
-    ggplot2::scale_colour_manual(values = unname(pal[c("blue", "orange", "aqua", "yellow")]),
-                                 aesthetics = c("colour", "fill")) +
-    ggplot2::scale_y_continuous(labels = scales::label_percent(), limits = c(0, 0.8)) +
-    ggplot2::scale_x_date(date_labels = "%d %b") +
-    ggplot2::labs(title = "Crude CFR by province",
-                  subtitle = "Shaded: 95% Wilson CI. WHO gives no recoveries by province",
-                  x = NULL, y = "Crude CFR (deaths / cases)", caption = who_caption) +
     theme_bvd()
 }
 

@@ -117,8 +117,7 @@ MCAR and MNAR:
 ## 4. Software and reproducibility
 
 - **R and packages:** R 4.6.2. Package versions are pinned in `renv.lock`.
-- **Pipeline:** `targets` (`_targets.R`); `scripts/run_all.R` runs the same steps without
-  `targets`.
+- **Pipeline:** `targets` (`_targets.R`).
 - **Code:** all logic lives in documented functions in `R/` (roxygen2).
 - **Tests:** unit tests in `tests/testthat` cover:
   - data parsing and missing-value handling;

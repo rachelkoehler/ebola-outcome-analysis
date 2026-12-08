@@ -9,11 +9,14 @@ estimate_all(d, analysis_date = max(d$notif_date), horizon = 60, m = 10)
 \arguments{
 \item{d}{Output of \code{\link[=simulate_cohort]{simulate_cohort()}} (needs an \code{event} column).}
 
-\item{analysis_date}{For days since notification.}
+\item{analysis_date}{Date of analysis (used by the imputation model).}
 
-\item{horizon}{Passed to \code{\link[=est_aalen_johansen]{est_aalen_johansen()}}.}
+\item{horizon}{Days of follow-up for the survival estimate.}
 
 \item{m}{Number of imputations.}
+}
+\value{
+Tibble, one row per estimator: \code{estimator}, \code{estimate}, \code{lower}, \code{upper}.
 }
 \description{
 Apply every estimator to one cohort

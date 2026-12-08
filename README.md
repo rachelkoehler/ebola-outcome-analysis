@@ -34,18 +34,17 @@ don't have a recorded outcome yet. This project:
 ```
 R/                     analysis functions (package `bvdmortality`, roxygen-documented)
 data/raw/              hand-extracted counts, one row per report, with source URL + access date
-data/processed/        pipeline outputs, split into observational/ and synthetic/
+data/processed/synthetic/   saved simulation results (so the reports don't rerun them)
 data/data_dictionary.csv   every column in every file
 tests/testthat/        unit tests (70)
 reports/               manuscript.qmd, supplementary.qmd
 figures/               all figures (obs_* = real data, sim_* = simulated)
 documentation/         methodology, data provenance, known issues
-_targets.R             full pipeline
-scripts/run_all.R      same pipeline without targets
+_targets.R             full pipeline: data -> checks -> analysis -> simulation -> figures -> site
 ```
 
-**Observational vs synthetic data.** Real surveillance counts live only in `data/raw` and
-`data/processed/observational`. Simulated patients live only in `data/processed/synthetic`.
+**Observational vs synthetic data.** Real surveillance counts live only in `data/raw`
+(derived tables are written to `data/processed/observational` when you run the pipeline). Simulated patients live only in `data/processed/synthetic`.
 Figures are prefixed `obs_` or `sim_`, and every simulated figure is labelled SIMULATED.
 
 ## Reproduce
@@ -57,8 +56,6 @@ Requires R ≥ 4.1 (developed on 4.6.2) and [Quarto](https://quarto.org).
 install.packages("renv")
 renv::restore()          # exact package versions from renv.lock
 targets::tar_make()      # data -> checks -> metrics -> simulation -> figures -> website
-# or, without targets:
-source("scripts/run_all.R")
 ```
 
 The Monte Carlo study (8 scenarios × 200 replicates, plus an 18-cell sensitivity grid) is the

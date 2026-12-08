@@ -11,7 +11,7 @@ bootstrap_cfr(d, R = 1000, horizon = 60, conf = 0.95, seed = NULL)
 
 \item{R}{Number of bootstrap reps.}
 
-\item{horizon}{Passed to \code{\link[=est_aalen_johansen]{est_aalen_johansen()}}.}
+\item{horizon}{Days of follow-up for the survival estimate.}
 
 \item{conf}{Confidence level.}
 

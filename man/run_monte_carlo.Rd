@@ -24,7 +24,7 @@ run_monte_carlo(
 
 \item{snapshots}{WHO snapshots for the case curve.}
 
-\item{m}{Imputations for \code{\link[=est_multiple_imputation]{est_multiple_imputation()}}.}
+\item{m}{Number of imputations for the multiple-imputation estimator.}
 
 \item{seed}{Base seed.}
 

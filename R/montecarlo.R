@@ -9,7 +9,7 @@
 #' @param n_reps Reps per scenario.
 #' @param n Patients per cohort.
 #' @param snapshots WHO snapshots for the case curve.
-#' @param m Imputations for [est_multiple_imputation()].
+#' @param m Number of imputations for the multiple-imputation estimator.
 #' @param seed Base seed.
 #' @param target_cfr True population CFR (bias + coverage judged against this).
 #' @param ... Passed to [simulate_cohort()].
