@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Estimating Case Fatality Under Incomplete Outcome Ascertainment: An Epidemiological and Simulation-Based Analysis of the 2026 Bundibugyo Ebola Outbreak in the Democratic Republic of the Congo"
+type: software
+authors:
+  - family-names: Koehler
+    given-names: Rachel
+    email: rakoehler@ucsd.edu
+    affiliation: "University of California San Diego (MPH, Epidemiology)"
+version: 0.1.0
+date-released: 2026-12-07
+license: MIT
+repository-code: "https://github.com/rachelkoehler/ebola-outcome-analysis"
+url: "https://rachelkoehler.github.io/ebola-outcome-analysis/"
+keywords:
+  - Ebola
+  - Bundibugyo virus
+  - case fatality ratio
+  - competing risks
+  - simulation study
+  - outbreak analytics
+  - R

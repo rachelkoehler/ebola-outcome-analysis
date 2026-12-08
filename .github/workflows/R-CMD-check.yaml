@@ -1,0 +1,40 @@
+# runs the unit tests + R CMD check on every push / PR
+# uses renv.lock so CI has the exact same package versions as my laptop
+name: R-CMD-check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions: read-all
+
+jobs:
+  R-CMD-check:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      R_KEEP_PKG_SOURCE: yes
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: renv
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-renv@v2
+
+      # tests need data/raw, which isn't in the built package, so run them from the repo too
+      - name: Unit tests (from repo root, with data)
+        run: Rscript -e 'testthat::test_local(".", reporter = c("summary", "fail"))'
+
+      - name: R CMD check (package only)
+        run: Rscript -e 'rcmdcheck::rcmdcheck(args = c("--no-manual", "--as-cran"), error_on = "error", check_dir = "check")'
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: r-cmd-check-results
+          path: check
