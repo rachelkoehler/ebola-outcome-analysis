@@ -83,16 +83,5 @@ the DRC. "Recovery" is not defined in the source reports. The INSP sample is sma
 random. Simulation results depend on the assumed data-generating mechanism. See
 [`documentation/known_issues.md`](documentation/known_issues.md).
 
-## Citation
 
-See [`CITATION.cff`](CITATION.cff), or:
 
-> Koehler R. *Estimating Case Fatality Under Incomplete Outcome Ascertainment: An
-> Epidemiological and Simulation-Based Analysis of the 2026 Bundibugyo Ebola Outbreak in the
-> Democratic Republic of the Congo.* 2026. https://github.com/rachelkoehler/ebola-outcome-analysis
-
-Data sources: WHO Disease Outbreak News; Institut National de Santé Publique (INSP), RDC.
-
-## License
-
-Code: [MIT](LICENSE.md). Contact: Rachel Koehler, rakoehler@ucsd.edu.
