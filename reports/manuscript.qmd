@@ -264,10 +264,10 @@ The Wilson interval spans less than two percentage points, while the bounds span
 although changes in ascertainment may also have contributed.
 
 ```{r fig-sens}
-#| fig-width: 9.5
-#| fig-height: 7
-#| fig-cap: "Implied final CFR under assumed death proportions among in-care (y) and unaccounted (x) patients, 2 December. Orange box: approximate CFR among treatment-centre patients (Section 3.3)."
-plot_sensitivity_heatmap(sensitivity_grid(latest), latest, cc$cfr_in_care[c(1, 3)])
+#| fig-width: 9
+#| fig-height: 5.5
+#| fig-cap: "Implied final CFR on 2 December by the assumed proportion of unaccounted patients who die. Orange band: in-care patients assumed to die at the approximate treatment-centre CFR (Section 3.3); dashed lines: none or all of them die."
+plot_sensitivity_lines(latest, cc$cfr_in_care[c(1, 3)])
 ```
 
 Because the unaccounted group is larger than the in-care group, assumptions about it move the
@@ -303,10 +303,10 @@ plot_insp_tracking(insp_metrics(insp))
 ## 3.4 Simulation: estimator performance (synthetic data)
 
 ```{r fig-bias}
-#| fig-width: 10
-#| fig-height: 5.2
-#| fig-cap: "Bias (percentage points) and 95% CI coverage of each estimator, by loss mechanism and analysis date. SIMULATED data; true CFR = 50%."
-plot_bias_heatmap(mc_sum)
+#| fig-width: 9
+#| fig-height: 6.5
+#| fig-cap: "Bias (percentage points) of each estimator, by loss mechanism and analysis date. Grey band: within 2 points. SIMULATED data; true CFR = 50%. Coverage is reported in Supplementary Table S5."
+plot_bias_dots(mc_sum)
 ```
 
 - **Crude CFR** was biased downward, most strongly early: `r pp(g("none", "2026-07-15", "Crude (D / C)"))`
@@ -325,7 +325,7 @@ plot_bias_heatmap(mc_sum)
 
 ```{r fig-param}
 #| fig-width: 10
-#| fig-height: 5.5
+#| fig-height: 5
 #| fig-cap: "Sensitivity of estimator bias to the simulation's assumed loss rate and recovery reporting delay (2 December, 100 replicates per cell). SIMULATED data."
 plot_parameter_sensitivity(psens)
 ```
@@ -367,9 +367,9 @@ CFRs could be compared.
 
 ```{r fig-prov}
 #| fig-width: 9
-#| fig-height: 4.5
-#| fig-cap: "Reported crude CFR by province."
-plot_province_heatmap(prov)
+#| fig-height: 4
+#| fig-cap: "Reported crude CFR by province, 2 December, with 95% Wilson intervals. Dashed line: all provinces combined."
+plot_province_bars(prov)
 ```
 
 # 4. Discussion

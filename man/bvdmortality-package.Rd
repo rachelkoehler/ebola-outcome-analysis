@@ -4,7 +4,7 @@
 \name{bvdmortality-package}
 \alias{bvdmortality}
 \alias{bvdmortality-package}
-\title{bvdmortality: Quantifying Uncertainty in Ebola Mortality Estimates During an Evolving Outbreak}
+\title{bvdmortality: Estimating Case Fatality Under Incomplete Outcome Ascertainment}
 \description{
 Tools for evaluating patient-outcome completeness in aggregate WHO situation reports, comparing case fatality ratio (CFR) definitions, and quantifying how incomplete follow-up biases mortality estimates using Monte Carlo simulation, competing-risks survival analysis, multiple imputation and the bootstrap. Applied to the 2026 Bundibugyo virus disease outbreak in the Democratic Republic of the Congo.
 }

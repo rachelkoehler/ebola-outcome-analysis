@@ -27,7 +27,7 @@ don't have a recorded outcome yet. This project:
 
 | Observational | Simulated |
 |---|---|
-| ![CFR definitions](figures/obs_03_cfr_definitions.png) | ![Bias heatmap](figures/sim_02_bias_heatmap.png) |
+| ![CFR definitions](figures/obs_03_cfr_definitions.png) | ![Estimator bias](figures/sim_02_estimator_bias.png) |
 
 ## Repository layout
 

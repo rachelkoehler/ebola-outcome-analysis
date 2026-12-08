@@ -318,38 +318,41 @@ plot_province_cfr <- function(prov) {
     theme_bvd()
 }
 
-# heatmaps ------------------------------------------------------------------
+# what-if + simulation summary plots ------------------------------------------
 
-#' Heatmap: simulation bias, estimator x scenario
+#' Bias of each estimator, by who gets lost and when you analyse
 #'
-#' Same numbers as the dot plot but way easier to scan. Diverging colours:
-#' blue = too low, orange = too high, grey = about right.
+#' One dot per estimator per scenario. The grey band is +/- 2 points: inside it
+#' = basically right.
 #' @param mc_summary Output of [summarise_monte_carlo()].
 #' @export
-plot_bias_heatmap <- function(mc_summary) {
+plot_bias_dots <- function(mc_summary) {
   d <- mc_summary |>
     dplyr::mutate(
-      scenario = paste0(c(none = "Nobody\nlost", MCAR = "Lost at\nrandom", MAR = "Lost more\nin N-Kivu",
-                          MNAR = "Survivors\nlost more")[.data$mechanism],
-                        "\n", format(.data$analysis_date, "%d %b")),
-      estimator = factor(plain_estimator[.data$estimator], rev(plain_estimator)),
-      lab = sprintf("%+.0f", 100 * .data$bias),
-      cov = scales::percent(.data$coverage, 1)
+      who = factor(c(none = "Nobody lost", MCAR = "Lost at random", MAR = "Lost more in Nord-Kivu",
+                     MNAR = "Survivors lost more")[.data$mechanism],
+                   rev(c("Nobody lost", "Lost at random", "Lost more in Nord-Kivu", "Survivors lost more"))),
+      when = factor(ifelse(.data$analysis_date < as.Date("2026-09-01"),
+                           "Early (15 Jul): many patients still sick", "Late (2 Dec): most outcomes in"),
+                    c("Early (15 Jul): many patients still sick", "Late (2 Dec): most outcomes in")),
+      estimator = factor(plain_estimator[.data$estimator], plain_estimator)
     )
-  ord <- unique(d$scenario[order(match(d$mechanism, c("none", "MCAR", "MAR", "MNAR")), d$analysis_date)])
-  d$scenario <- factor(d$scenario, ord)
-  ggplot2::ggplot(d, ggplot2::aes(.data$scenario, .data$estimator, fill = 100 * .data$bias)) +
-    ggplot2::geom_tile(colour = "white", linewidth = 1.5) +
-    ggplot2::geom_text(ggplot2::aes(label = .data$lab), size = 4.2, fontface = "bold",
-                       colour = ifelse(abs(d$bias) > 0.1, "white", pal[["ink"]])) +
-    ggplot2::geom_text(ggplot2::aes(label = paste("cov", .data$cov)), size = 2.8, vjust = 2.6,
-                       colour = ifelse(abs(d$bias) > 0.1, "white", pal[["ink2"]])) +
-    ggplot2::scale_fill_gradient2(low = "#1757ac", mid = "#f2f2f2", high = "#d4521a", midpoint = 0,
-                                  limits = c(-25, 25), oob = scales::squish, name = "Bias (pts)") +
+  ggplot2::ggplot(d, ggplot2::aes(100 * .data$bias, .data$who, colour = .data$estimator)) +
+    # +/- 2 pts = close enough
+    ggplot2::annotate("rect", xmin = -2, xmax = 2, ymin = -Inf, ymax = Inf, fill = "#ececec") +
+    ggplot2::geom_vline(xintercept = 0, colour = pal[["ink2"]]) +
+    ggplot2::geom_point(size = 3.2, alpha = 0.95) +
+    ggplot2::facet_wrap(~when, ncol = 1) +
+    ggplot2::scale_colour_manual(values = stats::setNames(unname(estimator_colours), plain_estimator)) +
+    ggplot2::scale_x_continuous(labels = function(x) paste0(ifelse(x > 0, "+", ""), x),
+                                breaks = seq(-15, 25, 5)) +
+    ggplot2::guides(colour = ggplot2::guide_legend(nrow = 2)) +
     ggplot2::labs(title = "Only survival analysis stays close to the true death rate",
-                  subtitle = "Simulation, true CFR = 50%. Big number = points off (0 = spot on). Blue = too low, orange = too high.\n'cov' = how often the 95% CI contained the truth (should be ~95%).\nColumns: who gets lost to follow-up + analysis date",
-                  x = NULL, y = NULL, caption = sim_caption) +
-    theme_bvd() + ggplot2::theme(panel.grid = ggplot2::element_blank(), legend.position = "right")
+                  subtitle = "Points off the true CFR (50%) in a simulated outbreak. Left of 0 = too low, right = too high.\nGrey band = within 2 points",
+                  x = "Bias (percentage points)", y = NULL, caption = sim_caption) +
+    theme_bvd() + ggplot2::theme(panel.grid.major.x = ggplot2::element_line(colour = "#ececec"),
+                                 panel.grid.major.y = ggplot2::element_blank(),
+                                 strip.text = ggplot2::element_text(face = "bold", hjust = 0))
 }
 
 #' Two-way sensitivity: what if in-care and unaccounted patients die at different rates?
@@ -367,83 +370,120 @@ sensitivity_grid <- function(latest, step = 0.1) {
   g
 }
 
-#' Heatmap for [sensitivity_grid()]
-#' @param grid Output of [sensitivity_grid()].
-#' @param latest Same row passed to [sensitivity_grid()].
-#' @param care_range Plausible death rate among in-care patients (from care_cfr()), drawn as a band.
+#' What-if: final CFR depending on what happens to the untracked patients
+#'
+#' x = share of the unaccounted-for patients who end up dying. Coloured band =
+#' plausible death rate among patients still in care (from [care_cfr()]);
+#' dashed lines = the extremes (none / all of them die).
+#' @param latest One row of [compute_outcome_metrics()] w/ in_care.
+#' @param care_range Plausible in-care death rate, length 2 (from care_cfr()).
 #' @export
-plot_sensitivity_heatmap <- function(grid, latest, care_range = NULL) {
-  p <- ggplot2::ggplot(grid, ggplot2::aes(.data$p_unacc, .data$p_care, fill = .data$cfr)) +
-    ggplot2::geom_tile(colour = "white", linewidth = 0.6) +
-    ggplot2::geom_text(ggplot2::aes(label = scales::percent(.data$cfr, 1)), size = 2.8,
-                       colour = ifelse(grid$cfr > 0.6, "white", pal[["ink"]])) +
-    ggplot2::scale_fill_gradient(low = "#e3eefc", high = "#0e3d7e", labels = scales::label_percent(),
-                                 name = "Final CFR") +
-    ggplot2::scale_x_continuous(labels = scales::label_percent(), breaks = seq(0, 1, 0.2), expand = c(0, 0)) +
-    ggplot2::scale_y_continuous(labels = scales::label_percent(), breaks = seq(0, 1, 0.2), expand = c(0, 0)) +
+plot_sensitivity_lines <- function(latest, care_range) {
+  cfr_at <- function(p_care, p_unacc) {
+    (latest$confirmed_deaths + p_care * latest$in_care + p_unacc * latest$unaccounted) / latest$confirmed_cases
+  }
+  # (not called x - tibble() would grab its own new x column instead)
+  pu <- seq(0, 1, 0.01)
+  band <- tibble::tibble(x = pu, lo = cfr_at(care_range[1], pu), hi = cfr_at(care_range[2], pu))
+  ext <- tibble::tibble(x = c(pu, pu), cfr = c(cfr_at(0, pu), cfr_at(1, pu)),
+                        which = rep(c("none in care die", "all in care die"), each = length(pu)))
+  ends <- dplyr::filter(ext, .data$x == 1)
+  ggplot2::ggplot() +
+    # extremes first so the band sits on top
+    ggplot2::geom_line(data = ext, ggplot2::aes(.data$x, .data$cfr, group = .data$which),
+                       linetype = "dashed", colour = pal[["grey"]]) +
+    ggplot2::geom_text(data = ends, ggplot2::aes(.data$x, .data$cfr, label = .data$which),
+                       hjust = -0.05, size = 3, colour = pal[["ink2"]]) +
+    ggplot2::geom_ribbon(data = band, ggplot2::aes(.data$x, ymin = .data$lo, ymax = .data$hi),
+                         fill = pal[["orange"]], alpha = 0.35) +
+    ggplot2::geom_line(data = band, ggplot2::aes(.data$x, (.data$lo + .data$hi) / 2),
+                       colour = pal[["orange"]], linewidth = 1.1) +
+    # where the two standard CFRs sit, for reference
+    ggplot2::geom_hline(yintercept = c(latest$crude_cfr, latest$resolved_cfr), colour = pal[["blue"]],
+                        linewidth = 0.4) +
+    # crude label further right so it clears the dashed line
+    ggplot2::annotate("text", x = c(0.6, 0), y = c(latest$crude_cfr, latest$resolved_cfr), vjust = -0.5, hjust = 0,
+                      size = 3, colour = pal[["blue"]],
+                      label = c(paste("Crude CFR", scales::percent(latest$crude_cfr, 0.1)),
+                                paste("Resolved CFR", scales::percent(latest$resolved_cfr, 0.1)))) +
+    ggplot2::scale_x_continuous(labels = scales::label_percent(), breaks = seq(0, 1, 0.25),
+                                expand = ggplot2::expansion(c(0.01, 0.22))) +
+    ggplot2::scale_y_continuous(labels = scales::label_percent(), limits = c(0.4, 0.8)) +
     ggplot2::labs(
       title = sprintf("The final death rate hinges on %s untracked patients", scales::comma(latest$unaccounted)),
-      subtitle = sprintf("Final CFR if X%% of the %s unaccounted-for and Y%% of the %s still in care end up dying (WHO, %s).\nMoving right changes the answer more than moving up",
-                         scales::comma(latest$unaccounted), scales::comma(latest$in_care), format(latest$data_as_of, "%d %b")),
-      x = "% of unaccounted patients who die", y = "% of in-care patients who die", caption = who_caption) +
-    theme_bvd() + ggplot2::theme(panel.grid = ggplot2::element_blank(), legend.position = "right")
-  if (!is.null(care_range)) {
-    # band = plausible in-care death rate from the INSP community-death split
-    p <- p + ggplot2::annotate("rect", xmin = -0.05, xmax = 1.05, ymin = care_range[1], ymax = care_range[2],
-                               fill = NA, colour = pal[["orange"]], linewidth = 1.2) +
-      ggplot2::labs(caption = paste0("Orange box = likely death rate among patients in care (",
-                                     scales::percent(care_range[1], 1), "-", scales::percent(care_range[2], 1),
-                                     "), from INSP data. Source: WHO DON, INSP."))
-  }
-  p
+      subtitle = sprintf("Final CFR depending on how many of the %s patients not reported as dead, recovered or in care die.\nOrange band = likely death rate (%s-%s) among the %s still in care (from INSP data)",
+                         scales::comma(latest$unaccounted), scales::percent(care_range[1], 1),
+                         scales::percent(care_range[2], 1), scales::comma(latest$in_care)),
+      x = "Share of untracked patients who die", y = "Final CFR",
+      caption = paste("Source: WHO DON + INSP, DRC, data as of", format(latest$data_as_of, "%d %b %Y."))) +
+    theme_bvd() + ggplot2::theme(panel.grid.major.x = ggplot2::element_line(colour = "#ececec"))
 }
 
-#' Heatmap: crude CFR by province over time
+#' Crude CFR by province, latest report
+#'
+#' Ranked bars with 95% Wilson CIs, dashed line = all of DRC.
 #' @param prov Output of [province_metrics()].
 #' @export
-plot_province_heatmap <- function(prov) {
-  d <- dplyr::mutate(prov,
-    province = stats::reorder(.data$province, .data$crude_cfr),
-    lab = sprintf("%s\n(n=%s)", scales::percent(.data$crude_cfr, 1), scales::comma(.data$confirmed_cases)),
-    date = factor(format(.data$data_as_of, "%d %b"), unique(format(sort(.data$data_as_of), "%d %b"))))
-  ggplot2::ggplot(d, ggplot2::aes(.data$date, .data$province, fill = .data$crude_cfr)) +
-    ggplot2::geom_tile(colour = "white", linewidth = 1.5) +
-    ggplot2::geom_text(ggplot2::aes(label = .data$lab), size = 3,
-                       colour = ifelse(d$crude_cfr > 0.45, "white", pal[["ink"]])) +
-    ggplot2::scale_fill_gradient(low = "#e3eefc", high = "#0e3d7e", labels = scales::label_percent(),
-                                 limits = c(0.25, 0.6), name = "Crude CFR") +
-    ggplot2::labs(title = "Nord-Kivu's death rate stayed about 10 points above Ituri's",
-                  subtitle = "Crude CFR (deaths / cases) by province and WHO report. Tshopo has few cases, so treat it loosely",
-                  x = "WHO report date", y = NULL, caption = who_caption) +
-    theme_bvd() + ggplot2::theme(panel.grid = ggplot2::element_blank(), legend.position = "right")
+plot_province_bars <- function(prov) {
+  d <- dplyr::filter(prov, .data$data_as_of == max(.data$data_as_of)) |>
+    dplyr::mutate(province = stats::reorder(.data$province, .data$crude_cfr),
+                  lab = sprintf("%s  (%s deaths / %s cases)", scales::percent(.data$crude_cfr, 1),
+                                scales::comma(.data$confirmed_deaths), scales::comma(.data$confirmed_cases)))
+  overall <- sum(d$confirmed_deaths) / sum(d$confirmed_cases)
+  ggplot2::ggplot(d, ggplot2::aes(.data$crude_cfr, .data$province)) +
+    ggplot2::geom_col(fill = pal[["blue"]], width = 0.6) +
+    ggplot2::geom_errorbar(ggplot2::aes(xmin = .data$cfr_lo, xmax = .data$cfr_hi), width = 0.2,
+                           orientation = "y", colour = pal[["ink"]]) +
+    ggplot2::geom_vline(xintercept = overall, linetype = "dashed", colour = pal[["ink2"]]) +
+    ggplot2::annotate("text", x = overall, y = nrow(d) + 0.6, label = paste("All DRC", scales::percent(overall, 1)),
+                      hjust = -0.1, size = 3, colour = pal[["ink2"]]) +
+    # labels in one column to the right of everything, easier to read down
+    ggplot2::geom_text(ggplot2::aes(x = 0.64, label = .data$lab), hjust = 0, size = 3.2) +
+    ggplot2::scale_x_continuous(labels = scales::label_percent(), limits = c(0, 1),
+                                breaks = seq(0, 0.6, 0.2)) +
+    ggplot2::scale_y_discrete(expand = ggplot2::expansion(add = c(0.6, 0.9))) +
+    ggplot2::labs(title = "Nord-Kivu reported a higher death rate than Ituri",
+                  subtitle = sprintf("Crude CFR (deaths / cases) by province, WHO report of %s. Bars = 95%% CI.\nWHO gave no recoveries by province, so only the crude CFR can be compared",
+                                     format(max(d$data_as_of), "%d %b")),
+                  x = "Crude CFR", y = NULL, caption = who_caption) +
+    theme_bvd() + ggplot2::theme(panel.grid.major.y = ggplot2::element_blank(),
+                                 panel.grid.major.x = ggplot2::element_line(colour = "#ececec"))
 }
 
-#' Heatmap: do the simulation conclusions survive different assumptions?
+#' Do the simulation conclusions survive different assumptions?
 #'
-#' Bias for each estimator across loss rates (y) and recovery reporting delays
-#' (x), separately for random vs outcome-dependent loss.
+#' Bias vs loss to follow-up, one line per estimator. Line = 6-day recovery
+#' reporting delay; shaded = range across 3-12 days.
 #' @param sens_summary Output of [summarise_parameter_sensitivity()].
 #' @export
 plot_parameter_sensitivity <- function(sens_summary) {
-  # one panel per method x who gets lost. +/- number = points off the truth
   d <- sens_summary |>
     dplyr::mutate(
       estimator = factor(plain_estimator[.data$estimator], plain_estimator),
       mechanism = factor(c(MCAR = "Lost at random", MNAR = "Survivors lost more")[.data$mechanism],
-                         c("Lost at random", "Survivors lost more")),
-      x = factor(paste0(.data$delay_recovery, "d")), y = factor(scales::percent(.data$p_lost, 1)),
-      lab = sprintf("%+.0f", 100 * .data$bias)
-    )
-  # white text on the dark tiles or you can't read it
-  ggplot2::ggplot(d, ggplot2::aes(.data$x, .data$y, fill = 100 * .data$bias)) +
-    ggplot2::geom_tile(colour = "white", linewidth = 1) +
-    ggplot2::geom_text(ggplot2::aes(label = .data$lab), size = 3.3,
-                       colour = ifelse(abs(d$bias) > 0.1, "white", pal[["ink"]])) +
-    ggplot2::facet_grid(mechanism ~ estimator, labeller = ggplot2::label_wrap_gen(18)) +
-    ggplot2::scale_fill_gradient2(low = "#1757ac", mid = "#f2f2f2", high = "#d4521a", midpoint = 0,
-                                  limits = c(-25, 25), oob = scales::squish, name = "Bias (pts)") +
-    ggplot2::labs(title = "The ranking of methods holds when the simulation's assumptions change",
-                  subtitle = "Bias (points) on 2 Dec. x = delay before a recovery shows up in reports; y = share of patients lost to follow-up",
-                  x = "Recovery reporting delay (mean days)", y = "Loss to follow-up", caption = sim_caption) +
-    theme_bvd() + ggplot2::theme(panel.grid = ggplot2::element_blank(), legend.position = "right")
+                         c("Lost at random", "Survivors lost more")))
+  # ribbon = min/max over the delays, line = middle delay
+  rng <- d |>
+    dplyr::group_by(.data$mechanism, .data$estimator, .data$p_lost) |>
+    dplyr::summarise(lo = min(.data$bias), hi = max(.data$bias), .groups = "drop")
+  mid <- dplyr::filter(d, .data$delay_recovery == stats::median(unique(d$delay_recovery)))
+  cols <- stats::setNames(unname(estimator_colours), plain_estimator)
+  ggplot2::ggplot(mid, ggplot2::aes(.data$p_lost, 100 * .data$bias, colour = .data$estimator)) +
+    ggplot2::annotate("rect", xmin = -Inf, xmax = Inf, ymin = -2, ymax = 2, fill = "#ececec") +
+    ggplot2::geom_hline(yintercept = 0, colour = pal[["ink2"]]) +
+    ggplot2::geom_ribbon(data = rng, ggplot2::aes(.data$p_lost, ymin = 100 * .data$lo, ymax = 100 * .data$hi,
+                                                  fill = .data$estimator),
+                         inherit.aes = FALSE, alpha = 0.2) +
+    ggplot2::geom_line(linewidth = 1) +
+    ggplot2::geom_point(size = 2.4) +
+    ggplot2::facet_wrap(~mechanism) +
+    ggplot2::scale_colour_manual(values = cols, aesthetics = c("colour", "fill")) +
+    ggplot2::scale_x_continuous(labels = scales::label_percent(), breaks = unique(d$p_lost)) +
+    ggplot2::scale_y_continuous(labels = function(x) paste0(ifelse(x > 0, "+", ""), x)) +
+    ggplot2::guides(colour = ggplot2::guide_legend(nrow = 2), fill = "none") +
+    ggplot2::labs(title = "Same winner when the simulation's assumptions change",
+                  subtitle = "Bias on 2 Dec as more patients are lost to follow-up. Line = 6-day delay before recoveries are reported;\nshading = range for 3-12 days. Grey band = within 2 points",
+                  x = "Share of patients lost to follow-up", y = "Bias (percentage points)", caption = sim_caption) +
+    theme_bvd() + ggplot2::theme(panel.grid.major.x = ggplot2::element_line(colour = "#ececec"),
+                                 strip.text = ggplot2::element_text(face = "bold", hjust = 0))
 }

@@ -28,11 +28,11 @@ fig(plot_outcome_composition(metrics), "obs_01_outcome_composition.png")
 fig(plot_completeness(metrics), "obs_02_completeness.png", width = 9)
 fig(plot_cfr_definitions(metrics, lagged_cfr(snapshots, 10)), "obs_03_cfr_definitions.png")
 fig(plot_missingness(snapshot_missingness(snapshots)), "obs_04_missingness.png", width = 9, height = 3.5)
-fig(plot_sensitivity_heatmap(grid, latest, cc$cfr_in_care[c(1, 3)]), "obs_05_sensitivity_heatmap.png", width = 9.5, height = 7)
+fig(plot_sensitivity_lines(latest, cc$cfr_in_care[c(1, 3)]), "obs_05_untracked_patients.png", width = 9, height = 5.5)
 fig(plot_community_deaths(insp), "obs_06_community_deaths.png", width = 9)
 fig(plot_insp_tracking(insp_metrics(insp)), "obs_07_insp_tracking.png", width = 9)
 fig(plot_hcw_comparison(compare_hcw_overall(hcw, metrics)), "obs_08_health_workers.png")
-fig(plot_province_heatmap(prov), "obs_09_province_heatmap.png", width = 9, height = 4.5)
+fig(plot_province_bars(prov), "obs_09_provinces.png", width = 9, height = 4)
 
 # synthetic
 mc_path <- processed_path("synthetic", "simulation_results.rds")
@@ -49,8 +49,8 @@ write_processed(ps_sum, "synthetic", "parameter_sensitivity_summary.csv")
 
 fig(plot_cumulative_incidence(simulate_cohort(5000, as.Date("2026-12-02"), snapshots, missing_mechanism = "MCAR", seed = 42)),
     "sim_01_cumulative_incidence.png")
-fig(plot_bias_heatmap(mc_sum), "sim_02_bias_heatmap.png", width = 10, height = 5.2)
-fig(plot_parameter_sensitivity(ps_sum), "sim_03_parameter_sensitivity.png", width = 10, height = 5.5)
+fig(plot_bias_dots(mc_sum), "sim_02_estimator_bias.png", width = 9, height = 6.5)
+fig(plot_parameter_sensitivity(ps_sum), "sim_03_parameter_sensitivity.png", width = 10, height = 5)
 
 # website: manuscript, supplement, docs
 if (requireNamespace("quarto", quietly = TRUE)) quarto::quarto_render(".", as_job = FALSE)

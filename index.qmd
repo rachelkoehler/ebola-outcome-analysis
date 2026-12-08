@@ -16,7 +16,7 @@ estimators stay accurate when outcomes are missing.
 ![Crude, delay-adjusted and resolved CFR diverge; the grey band is every final CFR still consistent with the counts.](figures/obs_03_cfr_definitions.png)
 :::
 ::: {.g-col-12 .g-col-md-6}
-![In simulation, only the competing-risks estimator stays close to the true CFR.](figures/sim_02_bias_heatmap.png)
+![In simulation, only the competing-risks estimator stays close to the true CFR.](figures/sim_02_estimator_bias.png)
 :::
 :::
 

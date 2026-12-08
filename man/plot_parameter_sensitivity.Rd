@@ -2,7 +2,7 @@
 % Please edit documentation in R/plots.R
 \name{plot_parameter_sensitivity}
 \alias{plot_parameter_sensitivity}
-\title{Heatmap: do the simulation conclusions survive different assumptions?}
+\title{Do the simulation conclusions survive different assumptions?}
 \usage{
 plot_parameter_sensitivity(sens_summary)
 }
@@ -10,6 +10,6 @@ plot_parameter_sensitivity(sens_summary)
 \item{sens_summary}{Output of \code{\link[=summarise_parameter_sensitivity]{summarise_parameter_sensitivity()}}.}
 }
 \description{
-Bias for each estimator across loss rates (y) and recovery reporting delays
-(x), separately for random vs outcome-dependent loss.
+Bias vs loss to follow-up, one line per estimator. Line = 6-day recovery
+reporting delay; shaded = range across 3-12 days.
 }
