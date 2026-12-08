@@ -432,16 +432,16 @@ Figure&nbsp;2: Crude, delay-adjusted and resolved-outcome CFR over time. Grey ba
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_sensitivity_heatmap</span>(<span class="fu">sensitivity_grid</span>(latest), latest, cc<span class="sc">$</span>cfr_in_care[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_sensitivity_lines</span>(latest, cc<span class="sc">$</span>cfr_in_care[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div id="fig-sens" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-sens-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="manuscript_files/figure-html/fig-sens-1.png" class="img-fluid figure-img" width="912">
+<img src="manuscript_files/figure-html/fig-sens-1.png" class="img-fluid figure-img" width="864">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sens-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3: Implied final CFR under assumed death proportions among in-care (y) and unaccounted (x) patients, 2 December. Orange box: approximate CFR among treatment-centre patients (Section 3.3).
+Figure&nbsp;3: Implied final CFR on 2 December by the assumed proportion of unaccounted patients who die. Orange band: in-care patients assumed to die at the approximate treatment-centre CFR (Section 3.3); dashed lines: none or all of them die.
 </figcaption>
 </figure>
 </div>
@@ -496,16 +496,16 @@ Figure&nbsp;5: Unresolved confirmed cases vs patients reported in isolation, INS
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_bias_heatmap</span>(mc_sum)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_bias_dots</span>(mc_sum)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div id="fig-bias" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-bias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="manuscript_files/figure-html/fig-bias-1.png" class="img-fluid figure-img" width="960">
+<img src="manuscript_files/figure-html/fig-bias-1.png" class="img-fluid figure-img" width="864">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6: Bias (percentage points) and 95% CI coverage of each estimator, by loss mechanism and analysis date. SIMULATED data; true CFR = 50%.
+Figure&nbsp;6: Bias (percentage points) of each estimator, by loss mechanism and analysis date. Grey band: within 2 points. SIMULATED data; true CFR = 50%. Coverage is reported in Supplementary Table S5.
 </figcaption>
 </figure>
 </div>
@@ -578,7 +578,7 @@ Figure&nbsp;8: CFR among health workers vs all confirmed cases.
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_province_heatmap</span>(prov)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_province_bars</span>(prov)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div id="fig-prov" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -587,7 +587,7 @@ Figure&nbsp;8: CFR among health workers vs all confirmed cases.
 <img src="manuscript_files/figure-html/fig-prov-1.png" class="img-fluid figure-img" width="864">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-prov-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9: Reported crude CFR by province.
+Figure&nbsp;9: Reported crude CFR by province, 2 December, with 95% Wilson intervals. Dashed line: all provinces combined.
 </figcaption>
 </figure>
 </div>
