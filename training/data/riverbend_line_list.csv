@@ -1,0 +1,401 @@
+"patient_id","onset_date","site","age","health_worker","outcome","outcome_date","last_contact_date"
+"RB-001",2025-03-06,"Treatment centre A",21,FALSE,"recovered","2025-03-19",2025-03-19
+"RB-002",2025-03-08,"Community",58,FALSE,"unknown",NA,2025-03-24
+"RB-003",2025-03-10,"Treatment centre B",1,FALSE,"recovered","2025-03-25",2025-03-25
+"RB-004",2025-03-11,"Treatment centre B",NA,FALSE,"recovered","2025-03-30",2025-03-30
+"RB-005",2025-03-11,"Community",26,FALSE,"recovered","2025-04-03",2025-04-03
+"RB-006",2025-03-11,"Treatment centre B",37,FALSE,"recovered","2025-03-30",2025-03-30
+"RB-007",2025-03-11,"Community",45,TRUE,"died","2025-03-15",2025-03-15
+"RB-008",2025-03-12,"Treatment centre B",54,FALSE,"recovered","2025-04-07",2025-04-07
+"RB-009",2025-03-13,"Treatment centre A",24,FALSE,"recovered","2025-03-31",2025-03-31
+"RB-010",2025-03-13,"Treatment centre A",28,TRUE,"recovered","2025-04-04",2025-04-04
+"RB-011",2025-03-14,"Community",24,TRUE,"unknown",NA,2025-03-26
+"RB-012",2025-03-15,"Treatment centre A",32,FALSE,"recovered","2025-03-20",2025-03-20
+"RB-013",2025-03-15,"Community",41,FALSE,"died","2025-03-19",2025-03-19
+"RB-014",2025-03-16,"Community",NA,FALSE,"died","2025-03-20",2025-03-20
+"RB-015",2025-03-16,"Treatment centre A",28,FALSE,"unknown",NA,2025-03-18
+"RB-016",2025-03-16,"Treatment centre B",10,FALSE,"recovered","2025-04-09",2025-04-09
+"RB-017",2025-03-16,"Treatment centre B",42,FALSE,"died","2025-03-19",2025-03-19
+"RB-018",2025-03-16,"Treatment centre A",9,FALSE,"unknown",NA,2025-03-16
+"RB-019",2025-03-17,"Treatment centre A",47,FALSE,"recovered","2025-04-16",2025-04-16
+"RB-020",2025-03-17,"Treatment centre A",54,FALSE,"recovered","2025-03-30",2025-03-30
+"RB-021",2025-03-17,"Community",48,FALSE,"died","2025-03-24",2025-03-24
+"RB-022",2025-03-17,"Treatment centre A",25,FALSE,"died","2025-03-21",2025-03-21
+"RB-023",2025-03-18,"Treatment centre A",25,FALSE,"recovered","2025-04-13",2025-04-13
+"RB-024",2025-03-18,"Treatment centre A",13,FALSE,"died","2025-03-26",2025-03-26
+"RB-025",2025-03-19,"Treatment centre A",30,FALSE,"recovered","2025-04-02",2025-04-02
+"RB-026",2025-03-19,"Treatment centre A",28,FALSE,"died","2025-03-27",2025-03-27
+"RB-027",2025-03-19,"Treatment centre A",29,FALSE,"recovered","2025-04-06",2025-04-06
+"RB-028",2025-03-19,"Treatment centre A",35,FALSE,"died","2025-03-30",2025-03-30
+"RB-029",2025-03-19,"Treatment centre B",32,FALSE,"died","2025-03-26",2025-03-26
+"RB-030",2025-03-19,"Treatment centre A",13,FALSE,"died","2025-03-27",2025-03-27
+"RB-031",2025-03-20,"Treatment centre B",26,FALSE,"recovered","2025-04-15",2025-04-15
+"RB-032",2025-03-20,"Community",30,FALSE,"recovered","2025-03-24",2025-03-24
+"RB-033",2025-03-20,"Treatment centre B",44,FALSE,"unknown",NA,2025-04-05
+"RB-034",2025-03-21,"Community",33,FALSE,"recovered","2025-04-09",2025-04-09
+"RB-035",2025-03-21,"Community",10,FALSE,"recovered","2025-04-12",2025-04-12
+"RB-036",2025-03-21,"Treatment centre A",46,TRUE,"recovered","2025-04-04",2025-04-04
+"RB-037",2025-03-21,"Treatment centre B",36,FALSE,"recovered","2025-03-30",2025-03-30
+"RB-038",2025-03-21,"Treatment centre A",45,FALSE,"recovered","2025-04-03",2025-04-03
+"RB-039",2025-03-22,"Treatment centre A",15,FALSE,"recovered","2025-04-14",2025-04-14
+"RB-040",2025-03-22,"Treatment centre A",32,FALSE,"recovered","2025-05-03",2025-05-03
+"RB-041",2025-03-22,"Treatment centre A",17,FALSE,"died","2025-03-28",2025-03-28
+"RB-042",2025-03-22,"Treatment centre A",31,FALSE,"recovered","2025-04-09",2025-04-09
+"RB-043",2025-03-22,"Community",70,FALSE,"unknown",NA,2025-03-30
+"RB-044",2025-03-22,"Treatment centre A",17,TRUE,"recovered","2025-04-21",2025-04-21
+"RB-045",2025-03-22,"Treatment centre A",17,FALSE,"recovered","2025-04-02",2025-04-02
+"RB-046",2025-03-23,"Community",35,FALSE,"died","2025-03-29",2025-03-29
+"RB-047",2025-03-23,"Treatment centre A",NA,FALSE,"unknown",NA,2025-03-30
+"RB-048",2025-03-23,"Treatment centre A",56,FALSE,"died","2025-04-03",2025-04-03
+"RB-049",2025-03-23,"Treatment centre A",NA,FALSE,"recovered","2025-04-20",2025-04-20
+"RB-050",2025-03-23,"Treatment centre A",22,FALSE,"died","2025-04-03",2025-04-03
+"RB-051",2025-03-23,"Treatment centre A",33,FALSE,"recovered","2025-04-02",2025-04-02
+"RB-052",2025-03-24,"Treatment centre B",28,FALSE,"unknown",NA,2025-04-10
+"RB-053",2025-03-24,"Treatment centre B",22,FALSE,"recovered","2025-04-22",2025-04-22
+"RB-054",2025-03-24,"Treatment centre A",9,TRUE,"recovered","2025-04-12",2025-04-12
+"RB-055",2025-03-24,"Community",35,FALSE,"died","2025-03-27",2025-03-27
+"RB-056",2025-03-25,"Treatment centre A",33,FALSE,"unknown",NA,2025-04-01
+"RB-057",2025-03-25,"Treatment centre A",19,FALSE,"recovered","2025-04-14",2025-04-14
+"RB-058",2025-03-25,"Treatment centre B",24,FALSE,"recovered","2025-04-13",2025-04-13
+"RB-059",2025-03-25,"Treatment centre A",42,FALSE,"recovered","2025-04-26",2025-04-26
+"RB-060",2025-03-26,"Treatment centre A",NA,FALSE,"recovered","2025-04-15",2025-04-15
+"RB-061",2025-03-26,"Treatment centre A",42,FALSE,"recovered","2025-04-19",2025-04-19
+"RB-062",2025-03-26,"Treatment centre A",52,TRUE,"recovered","2025-04-16",2025-04-16
+"RB-063",2025-03-26,"Treatment centre A",32,FALSE,"unknown",NA,2025-03-27
+"RB-064",2025-03-26,"Treatment centre B",67,FALSE,"died","2025-04-17",2025-04-17
+"RB-065",2025-03-26,"Treatment centre A",51,FALSE,"recovered","2025-04-27",2025-04-27
+"RB-066",2025-03-26,"Treatment centre A",1,FALSE,"recovered","2025-04-10",2025-04-10
+"RB-067",2025-03-26,"Treatment centre B",32,FALSE,"recovered","2025-04-24",2025-04-24
+"RB-068",2025-03-27,"Treatment centre A",56,FALSE,"died","2025-04-04",2025-04-04
+"RB-069",2025-03-27,"Treatment centre B",40,FALSE,"recovered","2025-04-19",2025-04-19
+"RB-070",2025-03-27,"Community",27,FALSE,"died","2025-03-31",2025-03-31
+"RB-071",2025-03-27,"Community",18,FALSE,"died","2025-03-30",2025-03-30
+"RB-072",2025-03-27,"Treatment centre A",45,FALSE,"died","2025-04-05",2025-04-05
+"RB-073",2025-03-27,"Treatment centre B",1,FALSE,"recovered","2025-04-10",2025-04-10
+"RB-074",2025-03-27,"Treatment centre A",48,FALSE,"unknown",NA,2025-04-04
+"RB-075",2025-03-27,"Treatment centre A",36,FALSE,"recovered","2025-04-08",2025-04-08
+"RB-076",2025-03-28,"Treatment centre A",23,FALSE,"recovered","2025-04-08",2025-04-08
+"RB-077",2025-03-28,"Community",44,FALSE,"died","2025-04-03",2025-04-03
+"RB-078",2025-03-28,"Treatment centre B",23,FALSE,"recovered","2025-04-11",2025-04-11
+"RB-079",2025-03-28,"Treatment centre A",25,FALSE,"recovered","2025-04-06",2025-04-06
+"RB-080",2025-03-28,"Treatment centre A",42,FALSE,"recovered","2025-04-16",2025-04-16
+"RB-081",2025-03-28,"Treatment centre A",46,FALSE,"recovered","2025-04-23",2025-04-23
+"RB-082",2025-03-28,"Treatment centre B",34,FALSE,"in care",NA,2025-05-15
+"RB-083",2025-03-28,"Treatment centre A",1,FALSE,"unknown",NA,2025-04-03
+"RB-084",2025-03-29,"Treatment centre B",36,TRUE,"recovered","2025-04-22",2025-04-22
+"RB-085",2025-03-29,"Community",1,FALSE,"recovered","2025-04-29",2025-04-29
+"RB-086",2025-03-29,"Treatment centre A",65,FALSE,"recovered","2025-04-23",2025-04-23
+"RB-087",2025-03-29,"Treatment centre B",38,FALSE,"recovered","2025-04-19",2025-04-19
+"RB-088",2025-03-29,"Community",41,FALSE,"died","2025-04-03",2025-04-03
+"RB-089",2025-03-29,"Treatment centre A",41,FALSE,"recovered","2025-04-02",2025-04-02
+"RB-090",2025-03-29,"Treatment centre A",24,FALSE,"unknown",NA,2025-04-09
+"RB-091",2025-03-29,"Treatment centre A",58,FALSE,"recovered","2025-04-14",2025-04-14
+"RB-092",2025-03-29,"Treatment centre A",39,FALSE,"recovered","2025-04-15",2025-04-15
+"RB-093",2025-03-30,"Treatment centre A",38,FALSE,"recovered","2025-04-13",2025-04-13
+"RB-094",2025-03-30,"Treatment centre B",NA,FALSE,"recovered","2025-04-11",2025-04-11
+"RB-095",2025-03-30,"Treatment centre B",45,FALSE,"died","2025-04-12",2025-04-12
+"RB-096",2025-03-30,"Treatment centre A",34,FALSE,"recovered","2025-04-20",2025-04-20
+"RB-097",2025-03-30,"Treatment centre A",17,FALSE,"recovered","2025-04-19",2025-04-19
+"RB-098",2025-03-30,"Treatment centre A",24,FALSE,"recovered","2025-04-22",2025-04-22
+"RB-099",2025-03-31,"Community",40,FALSE,"died","2025-04-10",2025-04-10
+"RB-100",2025-03-31,"Treatment centre A",NA,FALSE,"recovered","2025-04-14",2025-04-14
+"RB-101",2025-03-31,"Treatment centre A",47,FALSE,"recovered","2025-04-13",2025-04-13
+"RB-102",2025-03-31,"Treatment centre A",7,FALSE,"died","2025-04-20",2025-04-20
+"RB-103",2025-03-31,"Treatment centre B",4,FALSE,"died","2025-04-03",2025-04-03
+"RB-104",2025-04-01,"Community",36,FALSE,"recovered","2025-04-19",2025-04-19
+"RB-105",2025-04-01,"Treatment centre B",36,FALSE,"unknown",NA,2025-04-20
+"RB-106",2025-04-01,"Treatment centre A",24,TRUE,"recovered","2025-04-21",2025-04-21
+"RB-107",2025-04-01,"Treatment centre A",17,FALSE,"recovered","2025-04-20",2025-04-20
+"RB-108",2025-04-01,"Community",48,FALSE,"recovered","2025-05-01",2025-05-01
+"RB-109",2025-04-02,"Treatment centre B",23,FALSE,"recovered","2025-04-16",2025-04-16
+"RB-110",2025-04-02,"Treatment centre A",23,FALSE,"died","2025-04-08",2025-04-08
+"RB-111",2025-04-02,"Treatment centre A",22,FALSE,"unknown",NA,2025-04-03
+"RB-112",2025-04-02,"Community",36,FALSE,"recovered","2025-04-23",2025-04-23
+"RB-113",2025-04-02,"Treatment centre A",22,FALSE,"recovered","2025-04-16",2025-04-16
+"RB-114",2025-04-03,"Treatment centre B",26,FALSE,"recovered","2025-04-29",2025-04-29
+"RB-115",2025-04-03,"Treatment centre A",73,FALSE,"unknown",NA,2025-04-09
+"RB-116",2025-04-03,"Treatment centre A",36,TRUE,"recovered","2025-04-18",2025-04-18
+"RB-117",2025-04-03,"Community",19,FALSE,"died","2025-04-15",2025-04-15
+"RB-118",2025-04-03,"Treatment centre A",61,TRUE,"recovered","2025-04-16",2025-04-16
+"RB-119",2025-04-03,"Treatment centre A",54,FALSE,"recovered","2025-05-01",2025-05-01
+"RB-120",2025-04-03,"Treatment centre A",28,FALSE,"recovered","2025-04-12",2025-04-12
+"RB-121",2025-04-03,"Treatment centre A",22,FALSE,"recovered","2025-04-19",2025-04-19
+"RB-122",2025-04-03,"Community",11,FALSE,"died","2025-04-09",2025-04-09
+"RB-123",2025-04-03,"Community",17,FALSE,"recovered","2025-04-19",2025-04-19
+"RB-124",2025-04-03,"Community",39,FALSE,"died","2025-04-07",2025-04-07
+"RB-125",2025-04-03,"Treatment centre B",NA,FALSE,"recovered","2025-04-12",2025-04-12
+"RB-126",2025-04-04,"Treatment centre B",43,FALSE,"recovered","2025-04-24",2025-04-24
+"RB-127",2025-04-04,"Treatment centre B",1,FALSE,"recovered","2025-04-20",2025-04-20
+"RB-128",2025-04-04,"Community",55,FALSE,"recovered","2025-04-20",2025-04-20
+"RB-129",2025-04-04,"Treatment centre A",29,FALSE,"died","2025-04-19",2025-04-19
+"RB-130",2025-04-04,"Treatment centre B",37,FALSE,"recovered","2025-04-17",2025-04-17
+"RB-131",2025-04-05,"Treatment centre A",30,FALSE,"unknown",NA,2025-04-14
+"RB-132",2025-04-05,"Treatment centre B",42,FALSE,"died","2025-04-15",2025-04-15
+"RB-133",2025-04-05,"Treatment centre A",75,FALSE,"died","2025-04-20",2025-04-20
+"RB-134",2025-04-05,"Treatment centre A",NA,FALSE,"recovered","2025-04-14",2025-04-14
+"RB-135",2025-04-05,"Treatment centre B",52,FALSE,"recovered","2025-04-27",2025-04-27
+"RB-136",2025-04-05,"Community",25,FALSE,"recovered","2025-05-02",2025-05-02
+"RB-137",2025-04-05,"Treatment centre A",25,FALSE,"recovered","2025-04-19",2025-04-19
+"RB-138",2025-04-05,"Treatment centre A",51,FALSE,"recovered","2025-05-03",2025-05-03
+"RB-139",2025-04-05,"Treatment centre A",30,FALSE,"recovered","2025-04-13",2025-04-13
+"RB-140",2025-04-05,"Treatment centre B",6,FALSE,"unknown",NA,2025-04-09
+"RB-141",2025-04-05,"Treatment centre B",5,FALSE,"recovered","2025-05-08",2025-05-08
+"RB-142",2025-04-05,"Treatment centre A",17,TRUE,"recovered","2025-04-20",2025-04-20
+"RB-143",2025-04-06,"Treatment centre B",24,FALSE,"recovered","2025-04-17",2025-04-17
+"RB-144",2025-04-06,"Treatment centre A",1,FALSE,"recovered","2025-05-10",2025-05-10
+"RB-145",2025-04-06,"Treatment centre A",1,FALSE,"recovered","2025-04-24",2025-04-24
+"RB-146",2025-04-06,"Treatment centre B",48,FALSE,"unknown",NA,2025-04-14
+"RB-147",2025-04-06,"Community",44,FALSE,"died","2025-04-11",2025-04-11
+"RB-148",2025-04-06,"Community",49,FALSE,"recovered","2025-05-02",2025-05-02
+"RB-149",2025-04-06,"Treatment centre A",50,FALSE,"died","2025-04-08",2025-04-08
+"RB-150",2025-04-06,"Treatment centre A",45,FALSE,"recovered","2025-04-29",2025-04-29
+"RB-151",2025-04-06,"Community",61,FALSE,"died","2025-04-12",2025-04-12
+"RB-152",2025-04-06,"Treatment centre B",16,FALSE,"unknown",NA,2025-04-09
+"RB-153",2025-04-06,"Treatment centre A",42,FALSE,"died","2025-04-16",2025-04-16
+"RB-154",2025-04-07,"Treatment centre A",46,FALSE,"died","2025-04-15",2025-04-15
+"RB-155",2025-04-07,"Treatment centre A",13,FALSE,"recovered","2025-04-14",2025-04-14
+"RB-156",2025-04-07,"Treatment centre A",28,FALSE,"recovered","2025-05-02",2025-05-02
+"RB-157",2025-04-07,"Treatment centre A",56,FALSE,"recovered","2025-04-17",2025-04-17
+"RB-158",2025-04-07,"Treatment centre B",10,FALSE,"unknown",NA,2025-04-17
+"RB-159",2025-04-07,"Community",19,FALSE,"recovered","2025-04-20",2025-04-20
+"RB-160",2025-04-07,"Treatment centre A",22,FALSE,"unknown",NA,2025-04-08
+"RB-161",2025-04-07,"Treatment centre A",4,TRUE,"recovered","2025-04-20",2025-04-20
+"RB-162",2025-04-07,"Treatment centre A",6,FALSE,"recovered","2025-05-02",2025-05-02
+"RB-163",2025-04-07,"Treatment centre A",41,FALSE,"unknown",NA,2025-04-18
+"RB-164",2025-04-07,"Treatment centre A",43,FALSE,"recovered","2025-05-02",2025-05-02
+"RB-165",2025-04-08,"Treatment centre A",37,FALSE,"recovered","2025-04-22",2025-04-22
+"RB-166",2025-04-08,"Treatment centre B",48,FALSE,"died","2025-04-21",2025-04-21
+"RB-167",2025-04-08,"Treatment centre A",NA,FALSE,"died","2025-04-12",2025-04-12
+"RB-168",2025-04-08,"Treatment centre A",49,FALSE,"died","2025-04-15",2025-04-15
+"RB-169",2025-04-08,"Treatment centre A",40,FALSE,"in care",NA,2025-05-15
+"RB-170",2025-04-08,"Treatment centre A",35,FALSE,"unknown",NA,2025-04-13
+"RB-171",2025-04-08,"Treatment centre A",1,FALSE,"recovered","2025-04-19",2025-04-19
+"RB-172",2025-04-08,"Treatment centre B",37,FALSE,"died","2025-04-13",2025-04-13
+"RB-173",2025-04-08,"Treatment centre A",44,FALSE,"recovered","2025-05-08",2025-05-08
+"RB-174",2025-04-09,"Treatment centre A",37,FALSE,"died","2025-04-14",2025-04-14
+"RB-175",2025-04-09,"Treatment centre A",29,FALSE,"recovered","2025-05-12",2025-05-12
+"RB-176",2025-04-09,"Treatment centre B",40,FALSE,"unknown",NA,2025-04-14
+"RB-177",2025-04-09,"Treatment centre A",21,FALSE,"recovered","2025-04-24",2025-04-24
+"RB-178",2025-04-09,"Treatment centre A",15,FALSE,"recovered","2025-05-06",2025-05-06
+"RB-179",2025-04-09,"Treatment centre B",26,FALSE,"died","2025-04-13",2025-04-13
+"RB-180",2025-04-09,"Treatment centre B",35,FALSE,"recovered","2025-05-04",2025-05-04
+"RB-181",2025-04-10,"Treatment centre A",53,FALSE,"in care",NA,2025-05-15
+"RB-182",2025-04-10,"Treatment centre A",37,TRUE,"died","2025-04-15",2025-04-15
+"RB-183",2025-04-10,"Treatment centre A",28,FALSE,"died","2025-05-03",2025-05-03
+"RB-184",2025-04-10,"Treatment centre A",44,FALSE,"recovered","2025-05-03",2025-05-03
+"RB-185",2025-04-10,"Treatment centre B",34,FALSE,"recovered","2025-05-05",2025-05-05
+"RB-186",2025-04-10,"Treatment centre B",66,FALSE,"recovered","2025-05-06",2025-05-06
+"RB-187",2025-04-10,"Treatment centre A",39,FALSE,"unknown",NA,2025-04-22
+"RB-188",2025-04-10,"Treatment centre B",1,FALSE,"died","2025-04-19",2025-04-19
+"RB-189",2025-04-10,"Community",59,FALSE,"died","2025-04-20",2025-04-20
+"RB-190",2025-04-10,"Treatment centre A",5,FALSE,"recovered","2025-04-30",2025-04-30
+"RB-191",2025-04-10,"Treatment centre A",26,FALSE,"unknown",NA,2025-04-14
+"RB-192",2025-04-10,"Community",NA,FALSE,"died","2025-04-16",2025-04-16
+"RB-193",2025-04-10,"Treatment centre A",40,FALSE,"unknown",NA,2025-04-12
+"RB-194",2025-04-10,"Treatment centre A",6,FALSE,"recovered","2025-04-21",2025-04-21
+"RB-195",2025-04-11,"Treatment centre A",21,FALSE,"died","2025-04-21",2025-04-21
+"RB-196",2025-04-11,"Treatment centre B",27,TRUE,"in care",NA,2025-05-15
+"RB-197",2025-04-11,"Treatment centre A",49,FALSE,"died","2025-04-22",2025-04-22
+"RB-198",2025-04-11,"Treatment centre B",46,FALSE,"recovered","2025-04-27",2025-04-27
+"RB-199",2025-04-11,"Treatment centre A",NA,FALSE,"recovered","2025-05-07",2025-05-07
+"RB-200",2025-04-11,"Community",46,TRUE,"recovered","2025-05-04",2025-05-04
+"RB-201",2025-04-12,"Community",17,FALSE,"died","2025-04-24",2025-04-24
+"RB-202",2025-04-12,"Treatment centre A",24,TRUE,"in care",NA,2025-05-15
+"RB-203",2025-04-12,"Treatment centre A",26,TRUE,"recovered","2025-05-02",2025-05-02
+"RB-204",2025-04-12,"Treatment centre A",39,TRUE,"recovered","2025-05-02",2025-05-02
+"RB-205",2025-04-12,"Treatment centre B",35,FALSE,"recovered","2025-05-13",2025-05-13
+"RB-206",2025-04-12,"Community",62,FALSE,"died","2025-04-17",2025-04-17
+"RB-207",2025-04-12,"Treatment centre B",21,FALSE,"recovered","2025-05-07",2025-05-07
+"RB-208",2025-04-12,"Treatment centre A",5,FALSE,"died","2025-04-18",2025-04-18
+"RB-209",2025-04-13,"Treatment centre A",41,FALSE,"died","2025-04-16",2025-04-16
+"RB-210",2025-04-13,"Treatment centre A",48,FALSE,"died","2025-04-20",2025-04-20
+"RB-211",2025-04-13,"Treatment centre B",20,FALSE,"recovered","2025-05-15",2025-05-15
+"RB-212",2025-04-13,"Treatment centre B",67,FALSE,"died","2025-04-15",2025-04-15
+"RB-213",2025-04-13,"Community",50,FALSE,"died","2025-04-15",2025-04-15
+"RB-214",2025-04-13,"Treatment centre A",44,FALSE,"recovered","2025-05-01",2025-05-01
+"RB-215",2025-04-14,"Treatment centre A",54,FALSE,"died","2025-05-03",2025-05-03
+"RB-216",2025-04-14,"Community",39,FALSE,"recovered","2025-05-02",2025-05-02
+"RB-217",2025-04-14,"Treatment centre A",19,FALSE,"recovered","2025-04-27",2025-04-27
+"RB-218",2025-04-14,"Treatment centre B",13,FALSE,"recovered","2025-05-01",2025-05-01
+"RB-219",2025-04-14,"Treatment centre A",42,FALSE,"recovered","2025-04-25",2025-04-25
+"RB-220",2025-04-15,"Treatment centre B",16,FALSE,"recovered","2025-04-25",2025-04-25
+"RB-221",2025-04-15,"Treatment centre A",71,FALSE,"died","2025-04-24",2025-04-24
+"RB-222",2025-04-15,"Community",10,FALSE,"recovered","2025-04-29",2025-04-29
+"RB-223",2025-04-15,"Treatment centre B",21,FALSE,"unknown",NA,2025-04-16
+"RB-224",2025-04-15,"Treatment centre A",40,FALSE,"recovered","2025-05-14",2025-05-14
+"RB-225",2025-04-15,"Treatment centre B",NA,FALSE,"recovered","2025-05-02",2025-05-02
+"RB-226",2025-04-15,"Treatment centre B",35,FALSE,"recovered","2025-05-01",2025-05-01
+"RB-227",2025-04-15,"Treatment centre B",23,FALSE,"recovered","2025-05-09",2025-05-09
+"RB-228",2025-04-15,"Community",42,FALSE,"died","2025-04-24",2025-04-24
+"RB-229",2025-04-15,"Treatment centre A",11,FALSE,"recovered","2025-05-07",2025-05-07
+"RB-230",2025-04-16,"Treatment centre A",NA,FALSE,"recovered","2025-05-12",2025-05-12
+"RB-231",2025-04-16,"Treatment centre B",37,FALSE,"recovered","2025-05-14",2025-05-14
+"RB-232",2025-04-16,"Community",41,FALSE,"died","2025-04-22",2025-04-22
+"RB-233",2025-04-16,"Treatment centre A",60,FALSE,"died","2025-04-28",2025-04-28
+"RB-234",2025-04-17,"Treatment centre A",31,FALSE,"died","2025-04-26",2025-04-26
+"RB-235",2025-04-17,"Treatment centre A",NA,FALSE,"recovered","2025-04-25",2025-04-25
+"RB-236",2025-04-17,"Treatment centre B",29,FALSE,"recovered","2025-05-14",2025-05-14
+"RB-237",2025-04-17,"Community",71,FALSE,"died","2025-05-02",2025-05-02
+"RB-238",2025-04-17,"Treatment centre A",62,FALSE,"died","2025-04-20",2025-04-20
+"RB-239",2025-04-17,"Community",30,FALSE,"died","2025-04-23",2025-04-23
+"RB-240",2025-04-18,"Treatment centre A",65,FALSE,"in care",NA,2025-05-15
+"RB-241",2025-04-18,"Community",31,FALSE,"in care",NA,2025-05-15
+"RB-242",2025-04-18,"Treatment centre A",50,FALSE,"died","2025-04-22",2025-04-22
+"RB-243",2025-04-18,"Treatment centre B",NA,FALSE,"died","2025-05-05",2025-05-05
+"RB-244",2025-04-18,"Treatment centre A",33,FALSE,"unknown",NA,2025-04-18
+"RB-245",2025-04-18,"Treatment centre A",18,FALSE,"recovered","2025-05-04",2025-05-04
+"RB-246",2025-04-19,"Treatment centre B",50,FALSE,"unknown",NA,2025-04-25
+"RB-247",2025-04-19,"Community",51,FALSE,"recovered","2025-05-09",2025-05-09
+"RB-248",2025-04-19,"Treatment centre B",NA,FALSE,"recovered","2025-05-02",2025-05-02
+"RB-249",2025-04-19,"Treatment centre A",55,FALSE,"in care",NA,2025-05-15
+"RB-250",2025-04-19,"Treatment centre A",24,FALSE,"died","2025-04-21",2025-04-21
+"RB-251",2025-04-20,"Treatment centre A",23,TRUE,"recovered","2025-05-09",2025-05-09
+"RB-252",2025-04-20,"Treatment centre A",26,FALSE,"recovered","2025-05-07",2025-05-07
+"RB-253",2025-04-20,"Treatment centre B",44,FALSE,"unknown",NA,2025-05-02
+"RB-254",2025-04-20,"Treatment centre A",42,TRUE,"died","2025-04-29",2025-04-29
+"RB-255",2025-04-20,"Treatment centre B",NA,TRUE,"recovered","2025-05-03",2025-05-03
+"RB-256",2025-04-20,"Treatment centre A",30,FALSE,"recovered","2025-05-10",2025-05-10
+"RB-257",2025-04-21,"Treatment centre A",NA,FALSE,"died","2025-05-05",2025-05-05
+"RB-258",2025-04-21,"Treatment centre A",NA,FALSE,"died","2025-05-03",2025-05-03
+"RB-259",2025-04-21,"Treatment centre B",23,FALSE,"died","2025-04-23",2025-04-23
+"RB-260",2025-04-21,"Treatment centre B",43,FALSE,"recovered","2025-05-12",2025-05-12
+"RB-261",2025-04-21,"Community",9,FALSE,"unknown",NA,2025-04-25
+"RB-262",2025-04-21,"Treatment centre A",54,FALSE,"died","2025-05-02",2025-05-02
+"RB-263",2025-04-21,"Treatment centre A",28,FALSE,"recovered","2025-05-10",2025-05-10
+"RB-264",2025-04-22,"Treatment centre B",49,FALSE,"died","2025-04-27",2025-04-27
+"RB-265",2025-04-22,"Treatment centre A",39,FALSE,"recovered","2025-05-06",2025-05-06
+"RB-266",2025-04-22,"Community",1,FALSE,"unknown",NA,2025-04-30
+"RB-267",2025-04-22,"Treatment centre A",12,FALSE,"died","2025-04-30",2025-04-30
+"RB-268",2025-04-22,"Treatment centre B",45,FALSE,"died","2025-05-03",2025-05-03
+"RB-269",2025-04-22,"Community",40,FALSE,"died","2025-04-28",2025-04-28
+"RB-270",2025-04-23,"Treatment centre B",29,FALSE,"died","2025-04-27",2025-04-27
+"RB-271",2025-04-23,"Treatment centre A",35,FALSE,"recovered","2025-05-07",2025-05-07
+"RB-272",2025-04-23,"Treatment centre B",NA,FALSE,"in care",NA,2025-05-15
+"RB-273",2025-04-23,"Treatment centre A",23,FALSE,"recovered","2025-05-11",2025-05-11
+"RB-274",2025-04-23,"Treatment centre B",38,FALSE,"in care",NA,2025-05-15
+"RB-275",2025-04-23,"Treatment centre A",32,TRUE,"in care",NA,2025-05-15
+"RB-276",2025-04-24,"Treatment centre B",53,FALSE,"died","2025-04-29",2025-04-29
+"RB-277",2025-04-24,"Treatment centre A",54,FALSE,"recovered","2025-05-08",2025-05-08
+"RB-278",2025-04-25,"Treatment centre A",46,FALSE,"in care",NA,2025-05-15
+"RB-279",2025-04-25,"Treatment centre B",NA,FALSE,"recovered","2025-05-10",2025-05-10
+"RB-280",2025-04-25,"Community",17,FALSE,"in care",NA,2025-05-15
+"RB-281",2025-04-25,"Treatment centre A",15,FALSE,"in care",NA,2025-05-15
+"RB-282",2025-04-25,"Treatment centre B",45,FALSE,"in care",NA,2025-05-15
+"RB-283",2025-04-25,"Treatment centre A",24,FALSE,"in care",NA,2025-05-15
+"RB-284",2025-04-25,"Community",39,FALSE,"died","2025-05-06",2025-05-06
+"RB-285",2025-04-25,"Community",51,FALSE,"died","2025-05-03",2025-05-03
+"RB-286",2025-04-26,"Community",1,FALSE,"in care",NA,2025-05-15
+"RB-287",2025-04-26,"Treatment centre B",23,FALSE,"died","2025-04-29",2025-04-29
+"RB-288",2025-04-26,"Treatment centre A",NA,FALSE,"in care",NA,2025-05-15
+"RB-289",2025-04-26,"Treatment centre B",26,FALSE,"in care",NA,2025-05-15
+"RB-290",2025-04-26,"Community",48,FALSE,"died","2025-05-09",2025-05-09
+"RB-291",2025-04-26,"Treatment centre B",14,FALSE,"in care",NA,2025-05-15
+"RB-292",2025-04-26,"Treatment centre A",NA,FALSE,"in care",NA,2025-05-15
+"RB-293",2025-04-26,"Treatment centre A",46,FALSE,"in care",NA,2025-05-15
+"RB-294",2025-04-27,"Treatment centre A",37,FALSE,"in care",NA,2025-05-15
+"RB-295",2025-04-27,"Treatment centre B",41,FALSE,"in care",NA,2025-05-15
+"RB-296",2025-04-27,"Treatment centre B",3,FALSE,"in care",NA,2025-05-15
+"RB-297",2025-04-27,"Treatment centre A",8,FALSE,"in care",NA,2025-05-15
+"RB-298",2025-04-28,"Treatment centre A",1,FALSE,"in care",NA,2025-05-15
+"RB-299",2025-04-28,"Treatment centre A",37,FALSE,"in care",NA,2025-05-15
+"RB-300",2025-04-28,"Community",22,FALSE,"in care",NA,2025-05-15
+"RB-301",2025-04-29,"Community",18,FALSE,"recovered","2025-05-06",2025-05-06
+"RB-302",2025-04-29,"Treatment centre B",46,FALSE,"in care",NA,2025-05-15
+"RB-303",2025-04-29,"Treatment centre B",59,FALSE,"in care",NA,2025-05-15
+"RB-304",2025-04-29,"Community",31,FALSE,"in care",NA,2025-05-15
+"RB-305",2025-04-30,"Treatment centre B",44,FALSE,"died","2025-05-05",2025-05-05
+"RB-306",2025-04-30,"Community",6,FALSE,"in care",NA,2025-05-15
+"RB-307",2025-04-30,"Treatment centre A",12,FALSE,"in care",NA,2025-05-15
+"RB-308",2025-04-30,"Treatment centre B",18,FALSE,"in care",NA,2025-05-15
+"RB-309",2025-04-30,"Treatment centre A",28,FALSE,"died","2025-05-05",2025-05-05
+"RB-310",2025-05-01,"Treatment centre B",16,FALSE,"in care",NA,2025-05-15
+"RB-311",2025-05-02,"Treatment centre B",43,FALSE,"in care",NA,2025-05-15
+"RB-312",2025-05-02,"Treatment centre B",NA,FALSE,"in care",NA,2025-05-15
+"RB-313",2025-05-02,"Treatment centre A",23,FALSE,"recovered","2025-05-15",2025-05-15
+"RB-314",2025-05-02,"Treatment centre A",44,FALSE,"in care",NA,2025-05-15
+"RB-315",2025-05-02,"Treatment centre B",19,FALSE,"unknown",NA,2025-05-02
+"RB-316",2025-05-03,"Treatment centre B",38,FALSE,"in care",NA,2025-05-15
+"RB-317",2025-05-03,"Community",40,FALSE,"in care",NA,2025-05-15
+"RB-318",2025-05-03,"Treatment centre B",51,FALSE,"in care",NA,2025-05-15
+"RB-319",2025-05-03,"Community",17,FALSE,"died","2025-05-12",2025-05-12
+"RB-320",2025-05-04,"Treatment centre B",12,FALSE,"in care",NA,2025-05-15
+"RB-321",2025-05-04,"Treatment centre B",58,FALSE,"in care",NA,2025-05-15
+"RB-322",2025-05-04,"Treatment centre B",40,FALSE,"died","2025-05-06",2025-05-06
+"RB-323",2025-05-04,"Treatment centre A",38,FALSE,"recovered","2025-05-15",2025-05-15
+"RB-324",2025-05-05,"Treatment centre A",20,FALSE,"in care",NA,2025-05-15
+"RB-325",2025-05-05,"Community",14,FALSE,"died","2025-05-10",2025-05-10
+"RB-326",2025-05-05,"Community",36,FALSE,"died","2025-05-13",2025-05-13
+"RB-327",2025-05-06,"Treatment centre B",46,FALSE,"in care",NA,2025-05-15
+"RB-328",2025-05-06,"Treatment centre A",39,FALSE,"in care",NA,2025-05-15
+"RB-329",2025-05-06,"Treatment centre A",38,FALSE,"in care",NA,2025-05-15
+"RB-330",2025-05-06,"Community",54,FALSE,"died","2025-05-09",2025-05-09
+"RB-331",2025-05-07,"Treatment centre A",28,FALSE,"in care",NA,2025-05-15
+"RB-332",2025-05-07,"Community",9,FALSE,"in care",NA,2025-05-15
+"RB-333",2025-05-07,"Treatment centre A",38,FALSE,"in care",NA,2025-05-15
+"RB-334",2025-05-08,"Treatment centre B",33,FALSE,"in care",NA,2025-05-15
+"RB-335",2025-05-08,"Community",41,FALSE,"died","2025-05-10",2025-05-10
+"RB-336",2025-05-08,"Treatment centre A",51,FALSE,"in care",NA,2025-05-15
+"RB-337",2025-05-09,"Treatment centre A",9,FALSE,"in care",NA,2025-05-15
+"RB-338",2025-05-09,"Treatment centre B",26,TRUE,"in care",NA,2025-05-15
+"RB-339",2025-05-09,"Treatment centre B",36,FALSE,"in care",NA,2025-05-15
+"RB-340",2025-05-09,"Treatment centre A",36,FALSE,"in care",NA,2025-05-15
+"RB-341",2025-05-09,"Community",35,FALSE,"in care",NA,2025-05-15
+"RB-342",2025-05-09,"Treatment centre A",35,FALSE,"in care",NA,2025-05-15
+"RB-343",2025-05-10,"Treatment centre B",45,FALSE,"in care",NA,2025-05-15
+"RB-344",2025-05-10,"Treatment centre B",NA,FALSE,"in care",NA,2025-05-15
+"RB-345",2025-05-10,"Community",34,FALSE,"in care",NA,2025-05-15
+"RB-346",2025-05-10,"Treatment centre A",28,FALSE,"in care",NA,2025-05-15
+"RB-347",2025-05-11,"Community",24,FALSE,"died","2025-05-15",2025-05-15
+"RB-348",2025-05-12,"Treatment centre A",33,FALSE,"in care",NA,2025-05-15
+"RB-349",2025-05-12,"Treatment centre B",27,FALSE,"in care",NA,2025-05-15
+"RB-350",2025-05-12,"Community",26,FALSE,"in care",NA,2025-05-15
+"RB-351",2025-05-12,"Treatment centre A",NA,FALSE,"in care",NA,2025-05-15
+"RB-352",2025-05-13,"Treatment centre A",33,FALSE,"in care",NA,2025-05-15
+"RB-353",2025-05-13,"Treatment centre A",66,FALSE,"in care",NA,2025-05-15
+"RB-354",2025-05-13,"Treatment centre A",12,FALSE,"in care",NA,2025-05-15
+"RB-355",2025-05-13,"Treatment centre A",45,FALSE,"in care",NA,2025-05-15
+"RB-356",2025-05-14,"Treatment centre A",37,FALSE,"in care",NA,2025-05-15
+"RB-357",2025-05-14,"Treatment centre B",59,FALSE,"in care",NA,2025-05-15
+"RB-358",2025-05-14,"Treatment centre B",34,TRUE,"in care",NA,2025-05-15
+"RB-359",2025-05-14,"Community",1,FALSE,"in care",NA,2025-05-15
+"RB-360",2025-05-14,"Treatment centre A",21,FALSE,"in care",NA,2025-05-15
+"RB-361",2025-05-14,"Treatment centre A",36,FALSE,"in care",NA,2025-05-15
+"RB-362",2025-05-14,"Community",23,FALSE,"in care",NA,2025-05-15
+"RB-363",2025-05-14,"Treatment centre A",1,FALSE,"in care",NA,2025-05-15
+"RB-364",2025-05-14,"Treatment centre B",18,FALSE,"in care",NA,2025-05-15
+"RB-365",2025-05-14,"Treatment centre B",16,FALSE,"in care",NA,2025-05-15
+"RB-366",2025-05-14,"Treatment centre B",6,FALSE,"in care",NA,2025-05-15
+"RB-367",2025-05-14,"Community",70,FALSE,"in care",NA,2025-05-15
+"RB-368",2025-05-14,"Treatment centre B",74,FALSE,"in care",NA,2025-05-15
+"RB-369",2025-05-14,"Treatment centre B",53,FALSE,"in care",NA,2025-05-15
+"RB-370",2025-05-14,"Treatment centre B",18,FALSE,"in care",NA,2025-05-15
+"RB-371",2025-05-14,"Treatment centre A",53,FALSE,"in care",NA,2025-05-15
+"RB-372",2025-05-14,"Treatment centre B",40,FALSE,"died","2025-05-15",2025-05-15
+"RB-373",2025-05-14,"Treatment centre A",61,FALSE,"in care",NA,2025-05-15
+"RB-374",2025-05-14,"Treatment centre A",52,FALSE,"in care",NA,2025-05-15
+"RB-375",2025-05-14,"Community",18,FALSE,"in care",NA,2025-05-15
+"RB-376",2025-05-14,"Treatment centre B",28,FALSE,"in care",NA,2025-05-15
+"RB-377",2025-05-14,"Treatment centre A",11,FALSE,"in care",NA,2025-05-15
+"RB-378",2025-05-14,"Treatment centre B",42,FALSE,"in care",NA,2025-05-15
+"RB-379",2025-05-14,"Treatment centre A",85,FALSE,"in care",NA,2025-05-15
+"RB-380",2025-05-14,"Community",14,FALSE,"in care",NA,2025-05-15
+"RB-381",2025-05-14,"Treatment centre A",40,FALSE,"in care",NA,2025-05-15
+"RB-382",2025-05-14,"Community",38,FALSE,"in care",NA,2025-05-15
+"RB-383",2025-05-14,"Treatment centre A",27,FALSE,"in care",NA,2025-05-15
+"RB-384",2025-05-14,"Community",20,FALSE,"in care",NA,2025-05-15
+"RB-385",2025-05-14,"Treatment centre B",54,FALSE,"in care",NA,2025-05-15
+"RB-386",2025-05-14,"Treatment centre A",22,FALSE,"in care",NA,2025-05-15
+"RB-387",2025-05-14,"Treatment centre B",31,FALSE,"in care",NA,2025-05-15
+"RB-388",2025-05-14,"Treatment centre B",31,FALSE,"in care",NA,2025-05-15
+"RB-389",2025-05-14,"Treatment centre A",40,FALSE,"in care",NA,2025-05-15
+"RB-390",2025-05-14,"Treatment centre B",31,FALSE,"in care",NA,2025-05-15
+"RB-391",2025-05-14,"Community",50,FALSE,"in care",NA,2025-05-15
+"RB-392",2025-05-14,"Treatment centre B",30,FALSE,"in care",NA,2025-05-15
+"RB-393",2025-05-14,"Treatment centre B",46,FALSE,"in care",NA,2025-05-15
+"RB-394",2025-05-14,"Treatment centre B",27,FALSE,"in care",NA,2025-05-15
+"RB-395",2025-05-14,"Community",30,FALSE,"in care",NA,2025-05-15
+"RB-396",2025-05-14,"Treatment centre A",46,FALSE,"in care",NA,2025-05-15
+"RB-397",2025-05-14,"Treatment centre A",51,FALSE,"in care",NA,2025-05-15
+"RB-398",2025-05-14,"Treatment centre A",NA,FALSE,"in care",NA,2025-05-15
+"RB-399",2025-05-14,"Treatment centre A",44,FALSE,"in care",NA,2025-05-15
+"RB-400",2025-05-14,"Treatment centre A",36,FALSE,"in care",NA,2025-05-15

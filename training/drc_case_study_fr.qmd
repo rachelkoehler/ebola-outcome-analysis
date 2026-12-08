@@ -1,0 +1,152 @@
+---
+title: "Interpréter le taux de létalité pendant une épidémie"
+subtitle: "Atelier pratique de 60 minutes en R"
+author: "Rachel Koehler, MPH"
+lang: fr
+format:
+  html:
+    toc: true
+    toc-title: "Sommaire"
+    embed-resources: true
+    code-fold: show
+execute:
+  warning: false
+  message: false
+---
+
+::: {.callout-warning}
+## Traduction à faire relire
+Cette version française est une traduction de l'atelier en anglais (`drc_case_study_en.qmd`). Elle
+doit être relue par une personne francophone, idéalement épidémiologiste, avant toute
+utilisation.
+:::
+
+```{r setup}
+#| include: false
+root <- getwd(); while (!file.exists(file.path(root, "DESCRIPTION"))) root <- dirname(root)
+suppressMessages(pkgload::load_all(root, quiet = TRUE))
+options(bvdmortality.root = root)
+snapshots <- read_who_snapshots()
+insp <- read_insp_sitreps()
+```
+
+## Objectifs d'apprentissage
+
+À la fin de l'atelier, vous saurez :
+
+1. Calculer le taux de létalité brut, le taux de létalité parmi les issues connues et le taux
+   de létalité ajusté pour le délai, à partir de données agrégées.
+2. Expliquer dans quel sens chacun est biaisé pendant une épidémie en cours, et pourquoi.
+3. Distinguer « non rapporté » de « zéro » dans un rapport de situation.
+4. Utiliser la simulation pour vérifier si un estimateur retrouve une valeur connue.
+
+## Partie 1 : les chiffres (15 min)
+
+D'après le Disease Outbreak News de l'OMS du 4 décembre 2026, la RDC comptait au
+2 décembre 12 550 cas confirmés, 6 209 décès et 3 512 guéris.
+
+```{r}
+dernier <- subset(snapshots, report_id == "DON632")
+with(dernier, c(brut = confirmed_deaths / confirmed_cases,
+                issues_connues = confirmed_deaths / (confirmed_deaths + recoveries)))
+```
+
+::: {.callout-tip}
+## Exercice 1
+Combien de cas confirmés n'ont pas d'issue connue ? L'OMS indique aussi 1 194 patients encore
+en isolement ou en centre de traitement (CTE). Combien de cas restent alors sans suivi connu ?
+Discutez des explications possibles.
+:::
+
+## Partie 2 : l'évolution du taux de létalité (15 min)
+
+```{r}
+m <- compute_outcome_metrics(snapshots)
+m[, c("report_id", "data_as_of", "crude_cfr", "resolved_cfr", "pct_unresolved")]
+```
+
+::: {.callout-tip}
+## Exercice 2
+Le taux de létalité brut était de 18 % en juin et de 49 % en décembre. Le virus est-il devenu
+plus mortel ? Utilisez `lagged_cfr(snapshots, c(0, 7, 14))` pour argumenter.
+:::
+
+::: {.callout-tip}
+## Exercice 3
+Le rapport DON606 ne donne pas le nombre de guéris. Que se passe-t-il si l'on remplace ce `NA`
+par `0` ? Quel indicateur devient faux, et de combien ?
+:::
+
+## Partie 3 : décès communautaires (10 min)
+
+Les rapports de situation quotidiens de l'INSP séparent les décès **communautaires** (survenus
+hors structure de soins, confirmés par écouvillon post-mortem) des décès **intra-CTE**.
+
+```{r}
+pooled_community_share(insp)
+```
+
+::: {.callout-tip}
+## Exercice 4
+Si environ 60 % des décès sont communautaires, quel est le taux de létalité parmi les patients
+pris en charge en CTE ? Utilisez
+`care_cfr(6209, 3512, c(0.36, 0.61, 0.71))`. Pourquoi est-il plus bas que le taux de létalité
+parmi les issues connues ?
+:::
+
+## Partie 4 : tester un estimateur (20 min)
+
+L'OMS ne publie pas de données individuelles. Nous **simulons** donc des patients dont le vrai
+taux de létalité est connu (50 %), puis nous comparons les estimateurs.
+
+```{r}
+d <- simulate_cohort(3000, analysis_date = as.Date("2026-07-15"), snapshots = snapshots,
+                     missing_mechanism = "MCAR", seed = 1)
+estimate_all(d, analysis_date = as.Date("2026-07-15"))
+```
+
+::: {.callout-tip}
+## Exercice 5
+1. Remplacez `analysis_date` par `"2026-12-02"`. Quels estimateurs s'améliorent ?
+2. Remplacez `missing_mechanism` par `"MNAR"`. L'estimateur à risques concurrents
+   fonctionne-t-il toujours ? Pourquoi ?
+3. Pourquoi l'imputation multiple donne-t-elle un résultat proche du taux de létalité parmi
+   les issues connues plutôt que de la vraie valeur ?
+:::
+
+## À retenir
+
+- Toujours indiquer la **définition** et la **proportion de cas sans issue connue** avec un taux
+  de létalité.
+- Le taux de létalité brut est trop bas en début d'épidémie. Celui calculé sur les issues
+  connues est généralement trop élevé.
+- Un intervalle de confiance mesure l'erreur d'échantillonnage, pas le biais lié aux issues
+  manquantes.
+- Les décès communautaires indiquent des patients jamais suivis vivants. Les rapporter
+  séparément améliore l'interprétation.
+- Si les pertes de suivi peuvent dépendre de l'issue, présentez une fourchette plutôt qu'un
+  chiffre unique.
+
+## Corrigé
+
+<details><summary>Afficher les réponses</summary>
+
+1. 12 550 − 6 209 − 3 512 = 2 829 cas sans issue connue, et 2 829 − 1 194 = 1 635 sans suivi
+   connu (13 % des cas). Explications possibles : décès communautaires non reliés à un cas
+   confirmé, sorties non enregistrées, patients ayant quitté les soins, données en cours de
+   consolidation.
+2. Non. En début d'épidémie, la plupart des cas étaient récents et n'avaient pas encore
+   d'issue. Le taux de létalité ajusté pour le délai est plus élevé que le taux brut à la même
+   date, et l'écart diminue quand la croissance ralentit.
+3. Le taux de létalité parmi les issues connues deviendrait 91 / 91 = 100 % et la complétude
+   affichée serait de 18 %. Une valeur manquante transformée en zéro crée une fausse précision.
+4. Entre 34 % et 53 % environ (41 % pour une part communautaire de 61 %). Les décès
+   communautaires ne sont jamais passés par un CTE. Ils gonflent le nombre de décès « connus »
+   sans ajouter de guéris.
+5. (1) Tous s'améliorent à mesure que les cas se résolvent, et l'estimateur à risques
+   concurrents reste le plus proche. (2) Non : il suppose que la censure est indépendante de
+   l'issue, ce que le scénario MNAR ne respecte pas. (3) Il apprend à partir des patients dont
+   l'issue est connue, parmi lesquels les décès sont surreprésentés, car ils surviennent plus
+   vite.
+
+</details>
