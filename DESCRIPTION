@@ -1,0 +1,37 @@
+Package: bvdmortality
+Title: Estimating Case Fatality Under Incomplete Outcome Ascertainment
+Version: 0.1.0
+Authors@R: person("Rachel", "Koehler", email = "rakoehler@ucsd.edu", role = c("aut", "cre"))
+Description: Tools for evaluating patient-outcome completeness in aggregate WHO
+    situation reports, comparing case fatality ratio (CFR) definitions, and
+    quantifying how incomplete follow-up biases mortality estimates using
+    Monte Carlo simulation, competing-risks survival analysis, multiple
+    imputation and the bootstrap. Applied to the 2026 Bundibugyo virus disease
+    outbreak in the Democratic Republic of the Congo.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.1
+Depends: R (>= 4.1)
+Imports:
+    boot,
+    dplyr,
+    ggplot2,
+    mice,
+    patchwork,
+    purrr,
+    readr,
+    rlang,
+    scales,
+    stats,
+    survival,
+    tibble,
+    tidyr
+Suggests:
+    knitr,
+    quarto,
+    rmarkdown,
+    targets,
+    tarchetypes,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
