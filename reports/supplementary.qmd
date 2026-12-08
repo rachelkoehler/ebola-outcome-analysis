@@ -114,8 +114,8 @@ This analysis used the late analysis date with 100 replicates per cell. The loss
 reporting delay for recoveries were varied.
 
 ```{r}
-#| fig-width: 10
-#| fig-height: 5.5
+#| fig-width: 9
+#| fig-height: 4.5
 plot_parameter_sensitivity(psens)
 ```
 

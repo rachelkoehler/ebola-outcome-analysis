@@ -195,7 +195,8 @@ plot_simulation_bias <- function(mc_summary) {
                   subtitle = "Estimate minus true CFR, mean over replicates (bars: Monte Carlo 95% interval)",
                   x = "Bias (percentage points)", y = NULL, caption = sim_caption) +
     theme_bvd() + ggplot2::theme(panel.grid.major.x = ggplot2::element_line(colour = "#ececec"),
-                                 panel.grid.major.y = ggplot2::element_blank())
+                                 panel.grid.major.y = ggplot2::element_blank(),
+                                 plot.title.position = "plot", plot.caption.position = "plot")
 }
 
 #' Figure 6: sensitivity of the final CFR to assumptions
@@ -452,38 +453,36 @@ plot_province_bars <- function(prov) {
 
 #' Do the simulation conclusions survive different assumptions?
 #'
-#' Bias vs loss to follow-up, one line per estimator. Line = 6-day recovery
-#' reporting delay; shaded = range across 3-12 days.
+#' One bar per method: the range of bias across every what-if setting
+#' (loss rate x recovery delay x who gets lost). Short bar near 0 = reliable.
 #' @param sens_summary Output of [summarise_parameter_sensitivity()].
 #' @export
 plot_parameter_sensitivity <- function(sens_summary) {
+  # squash all 18 settings down to worst-low / worst-high per method
   d <- sens_summary |>
-    dplyr::mutate(
-      estimator = factor(plain_estimator[.data$estimator], plain_estimator),
-      mechanism = factor(c(MCAR = "Lost at random", MNAR = "Survivors lost more")[.data$mechanism],
-                         c("Lost at random", "Survivors lost more")))
-  # ribbon = min/max over the delays, line = middle delay
-  rng <- d |>
-    dplyr::group_by(.data$mechanism, .data$estimator, .data$p_lost) |>
-    dplyr::summarise(lo = min(.data$bias), hi = max(.data$bias), .groups = "drop")
-  mid <- dplyr::filter(d, .data$delay_recovery == stats::median(unique(d$delay_recovery)))
-  cols <- stats::setNames(unname(estimator_colours), plain_estimator)
-  ggplot2::ggplot(mid, ggplot2::aes(.data$p_lost, 100 * .data$bias, colour = .data$estimator)) +
-    ggplot2::annotate("rect", xmin = -Inf, xmax = Inf, ymin = -2, ymax = 2, fill = "#ececec") +
-    ggplot2::geom_hline(yintercept = 0, colour = pal[["ink2"]]) +
-    ggplot2::geom_ribbon(data = rng, ggplot2::aes(.data$p_lost, ymin = 100 * .data$lo, ymax = 100 * .data$hi,
-                                                  fill = .data$estimator),
-                         inherit.aes = FALSE, alpha = 0.2) +
-    ggplot2::geom_line(linewidth = 1) +
-    ggplot2::geom_point(size = 2.4) +
-    ggplot2::facet_wrap(~mechanism) +
-    ggplot2::scale_colour_manual(values = cols, aesthetics = c("colour", "fill")) +
-    ggplot2::scale_x_continuous(labels = scales::label_percent(), breaks = unique(d$p_lost)) +
-    ggplot2::scale_y_continuous(labels = function(x) paste0(ifelse(x > 0, "+", ""), x)) +
-    ggplot2::guides(colour = ggplot2::guide_legend(nrow = 2), fill = "none") +
-    ggplot2::labs(title = "Same winner when the simulation's assumptions change",
-                  subtitle = "Bias on 2 Dec as more patients are lost to follow-up. Line = 6-day delay before recoveries are reported;\nshading = range for 3-12 days. Grey band = within 2 points",
-                  x = "Share of patients lost to follow-up", y = "Bias (percentage points)", caption = sim_caption) +
+    dplyr::group_by(.data$estimator) |>
+    dplyr::summarise(lo = 100 * min(.data$bias), hi = 100 * max(.data$bias), n = dplyr::n(), .groups = "drop") |>
+    dplyr::mutate(estimator = factor(plain_estimator[.data$estimator], rev(plain_estimator)),
+                  lab = sprintf("%+.0f to %+.0f pts", .data$lo, .data$hi))
+  n_set <- unique(d$n)
+  ggplot2::ggplot(d, ggplot2::aes(y = .data$estimator, colour = .data$estimator)) +
+    ggplot2::annotate("rect", xmin = -2, xmax = 2, ymin = -Inf, ymax = Inf, fill = "#ececec") +
+    ggplot2::geom_vline(xintercept = 0, colour = pal[["ink2"]]) +
+    ggplot2::geom_segment(ggplot2::aes(x = .data$lo, xend = .data$hi, yend = .data$estimator), linewidth = 7, lineend = "round") +
+    # label on whichever side is away from 0 so it doesn't hit the middle line
+    ggplot2::geom_text(ggplot2::aes(x = ifelse(.data$hi < 0, .data$lo, .data$hi), label = .data$lab,
+                                    hjust = ifelse(.data$hi < 0, 1.3, -0.3)), size = 3.4,
+                       colour = pal[["ink"]]) +
+    ggplot2::scale_colour_manual(values = stats::setNames(unname(estimator_colours), plain_estimator),
+                                 guide = "none") +
+    ggplot2::scale_x_continuous(labels = function(x) paste0(ifelse(x > 0, "+", ""), x),
+                                breaks = seq(-10, 15, 5), expand = ggplot2::expansion(c(0.25, 0.25))) +
+    ggplot2::labs(title = "Survival analysis stays closest no matter what we assume",
+                  subtitle = sprintf("Each bar = how far off a method got across all %s what-if settings of the simulation\n(how many patients are lost, who gets lost, how slowly recoveries are reported).\nGrey band = within 2 points of the truth",
+                                     n_set),
+                  x = "Points off the true CFR (left = too low, right = too high)", y = NULL,
+                  caption = sim_caption) +
     theme_bvd() + ggplot2::theme(panel.grid.major.x = ggplot2::element_line(colour = "#ececec"),
-                                 strip.text = ggplot2::element_text(face = "bold", hjust = 0))
+                                 panel.grid.major.y = ggplot2::element_blank(),
+                                 plot.title.position = "plot", plot.caption.position = "plot")
 }

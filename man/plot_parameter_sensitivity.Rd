@@ -10,6 +10,6 @@ plot_parameter_sensitivity(sens_summary)
 \item{sens_summary}{Output of \code{\link[=summarise_parameter_sensitivity]{summarise_parameter_sensitivity()}}.}
 }
 \description{
-Bias vs loss to follow-up, one line per estimator. Line = 6-day recovery
-reporting delay; shaded = range across 3-12 days.
+One bar per method: the range of bias across every what-if setting
+(loss rate x recovery delay x who gets lost). Short bar near 0 = reliable.
 }

@@ -324,9 +324,9 @@ plot_bias_dots(mc_sum)
   bias, not variance, dominated their error.
 
 ```{r fig-param}
-#| fig-width: 10
-#| fig-height: 5
-#| fig-cap: "Sensitivity of estimator bias to the simulation's assumed loss rate and recovery reporting delay (2 December, 100 replicates per cell). SIMULATED data."
+#| fig-width: 9
+#| fig-height: 4.5
+#| fig-cap: "Range of bias for each estimator across all 18 simulation settings (loss rate 5-30%, recovery reporting delay 3-12 days, MCAR or MNAR loss; 2 December, 100 replicates per setting). SIMULATED data. Full results in Supplementary Section S6."
 plot_parameter_sensitivity(psens)
 ```
 

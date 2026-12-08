@@ -89,7 +89,7 @@ list(
   tar_target(s1, fig(plot_cumulative_incidence(example_cohort), "sim_01_cumulative_incidence.png"), format = "file"),
   tar_target(s2, fig(plot_bias_dots(mc_summary), "sim_02_estimator_bias.png", width = 9, height = 6.5), format = "file"),
   tar_target(s3, fig(plot_parameter_sensitivity(param_sens_summary), "sim_03_parameter_sensitivity.png",
-                     width = 10, height = 5.5), format = "file"),
+                     width = 9, height = 4.5), format = "file"),
 
   # ---- website (manuscript, supplement, docs) ----
   # renders after the processed files exist (it reads them, doesn't recompute)

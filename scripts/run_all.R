@@ -50,7 +50,7 @@ write_processed(ps_sum, "synthetic", "parameter_sensitivity_summary.csv")
 fig(plot_cumulative_incidence(simulate_cohort(5000, as.Date("2026-12-02"), snapshots, missing_mechanism = "MCAR", seed = 42)),
     "sim_01_cumulative_incidence.png")
 fig(plot_bias_dots(mc_sum), "sim_02_estimator_bias.png", width = 9, height = 6.5)
-fig(plot_parameter_sensitivity(ps_sum), "sim_03_parameter_sensitivity.png", width = 10, height = 5)
+fig(plot_parameter_sensitivity(ps_sum), "sim_03_parameter_sensitivity.png", width = 9, height = 4.5)
 
 # website: manuscript, supplement, docs
 if (requireNamespace("quarto", quietly = TRUE)) quarto::quarto_render(".", as_job = FALSE)
