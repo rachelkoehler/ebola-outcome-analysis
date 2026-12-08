@@ -24,6 +24,14 @@ jobs:
           r-version: renv
           use-public-rspm: true
 
+      # system libraries some R packages need (renv lists these; igraph fails without glpk)
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake libcurl4-openssl-dev libfontconfig1-dev libfreetype6-dev \
+            libfribidi-dev libglpk-dev libharfbuzz-dev libjpeg-dev libpng-dev libtiff-dev \
+            libuv1-dev libwebp-dev libx11-dev libssl-dev libxml2-dev pandoc
+
       - uses: r-lib/actions/setup-renv@v2
 
       # tests need data/raw, which isn't in the built package, so run them from the repo too
