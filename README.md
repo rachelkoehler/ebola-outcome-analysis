@@ -40,8 +40,6 @@ tests/testthat/        unit tests (70)
 reports/               manuscript.qmd, supplementary.qmd
 figures/               all figures (obs_* = real data, sim_* = simulated)
 documentation/         methodology, data provenance, known issues
-training/              workshop on CFRs in incomplete data (fictional data) + instructor guide,
-                       DRC case study (English and French)
 _targets.R             full pipeline
 scripts/run_all.R      same pipeline without targets
 ```
@@ -87,13 +85,6 @@ These are public **aggregate** counts, hand-transcribed and restricted to confir
 the DRC. "Recovery" is not defined in the source reports. The INSP sample is small and not
 random. Simulation results depend on the assumed data-generating mechanism. See
 [`documentation/known_issues.md`](documentation/known_issues.md).
-
-## Training
-
-[`training/introductory_workshop.qmd`](training/introductory_workshop.qmd) is a 2-hour hands-on
-workshop, *Understanding Case Fatality Ratios in Incomplete Health Data*. It uses a fictional
-line list where the true CFR is known. An [instructor guide](training/instructor_guide.md) has
-timings, misconceptions and an answer key.
 
 ## Citation
 

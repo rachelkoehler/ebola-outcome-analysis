@@ -91,7 +91,7 @@ list(
   tar_target(s3, fig(plot_parameter_sensitivity(param_sens_summary), "sim_03_parameter_sensitivity.png",
                      width = 10, height = 5.5), format = "file"),
 
-  # ---- website (manuscript, supplement, docs, training) ----
+  # ---- website (manuscript, supplement, docs) ----
   # renders after the processed files exist (it reads them, doesn't recompute)
   tar_target(site_inputs, c(out_mc, out_mc_summary, out_param, out_metrics, out_insp, out_grid)),
   tar_target(site, {

@@ -52,5 +52,5 @@ fig(plot_cumulative_incidence(simulate_cohort(5000, as.Date("2026-12-02"), snaps
 fig(plot_bias_heatmap(mc_sum), "sim_02_bias_heatmap.png", width = 10, height = 5.2)
 fig(plot_parameter_sensitivity(ps_sum), "sim_03_parameter_sensitivity.png", width = 10, height = 5.5)
 
-# website: manuscript, supplement, docs, training
+# website: manuscript, supplement, docs
 if (requireNamespace("quarto", quietly = TRUE)) quarto::quarto_render(".", as_job = FALSE)

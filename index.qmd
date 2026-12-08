@@ -25,7 +25,6 @@ estimators stay accurate when outcomes are missing.
 - **[Manuscript](reports/manuscript.qmd)**: abstract, methods, results, discussion.
 - **[Supplementary material](reports/supplementary.qmd)**: validation checks, full simulation tables, session info.
 - **[Methodology](documentation/methodology.md)** · **[Data provenance](documentation/data_provenance.md)** · **[Known issues](documentation/known_issues.md)**
-- **[Workshop: Understanding CFRs in Incomplete Health Data](training/introductory_workshop.qmd)**, with an [instructor guide](training/instructor_guide.md).
 
 ## Key findings (DRC, as of 2 December 2026)
 

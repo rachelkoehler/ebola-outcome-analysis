@@ -8,7 +8,6 @@ _site/
 .quarto/
 *_files/
 reports/*.html
-training/*.html
 documentation/*.html
 index.html
 renv/library/

@@ -15,7 +15,6 @@
 ^reports$
 ^figures$
 ^documentation$
-^training$
 ^scripts$
 ^.*\.Rproj$
 ^\.Rproj\.user$

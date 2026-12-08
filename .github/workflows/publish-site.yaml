@@ -1,4 +1,4 @@
-# renders the quarto website (manuscript, supplement, docs, training) and puts it on GitHub Pages
+# renders the quarto website (manuscript, supplement, docs) and puts it on GitHub Pages
 # simulation results are read from data/processed/synthetic, so this doesn't rerun the slow Monte Carlo
 name: Publish site
 
