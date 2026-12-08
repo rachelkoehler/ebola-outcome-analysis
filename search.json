@@ -67,7 +67,7 @@
     "href": "documentation/methodology.html#software-and-reproducibility",
     "title": "Methodology",
     "section": "4. Software and reproducibility",
-    "text": "4. Software and reproducibility\n\nR and packages: R 4.6.2. Package versions are pinned in renv.lock.\nPipeline: targets (_targets.R); scripts/run_all.R runs the same steps without targets.\nCode: all logic lives in documented functions in R/ (roxygen2).\nTests: unit tests in tests/testthat cover:\n\ndata parsing and missing-value handling;\nvalidation rules;\nCFR formulas, Wilson intervals and Rubin’s rules;\nsimulation calibration and reproducibility;\na hand-built cohort with a known answer.\n\nContinuous integration: GitHub Actions runs the tests and R CMD check on every push, and publishes the rendered website."
+    "text": "4. Software and reproducibility\n\nR and packages: R 4.6.2. Package versions are pinned in renv.lock.\nPipeline: targets (_targets.R).\nCode: all logic lives in documented functions in R/ (roxygen2).\nTests: unit tests in tests/testthat cover:\n\ndata parsing and missing-value handling;\nvalidation rules;\nCFR formulas, Wilson intervals and Rubin’s rules;\nsimulation calibration and reproducibility;\na hand-built cohort with a known answer.\n\nContinuous integration: GitHub Actions runs the tests and R CMD check on every push, and publishes the rendered website."
   },
   {
     "objectID": "reports/manuscript.html",
