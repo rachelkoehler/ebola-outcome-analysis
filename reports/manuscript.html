@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Rachel Koehler, MPH">
+<meta name="dcterms.date" content="2026-12-08">
+
+<title>Estimating Case Fatality Under Incomplete Outcome Ascertainment – Ebola Outcome Analysis</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Ebola Outcome Analysis</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-reports" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Reports</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-reports">    
+        <li>
+    <a class="dropdown-item" href="../reports/manuscript.html">
+ <span class="dropdown-text">Manuscript</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../reports/supplementary.html">
+ <span class="dropdown-text">Supplementary material</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-methods--data" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Methods &amp; data</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-methods--data">    
+        <li>
+    <a class="dropdown-item" href="../documentation/methodology.html">
+ <span class="dropdown-text">Methodology</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../documentation/data_provenance.html">
+ <span class="dropdown-text">Data provenance</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../documentation/known_issues.html">
+ <span class="dropdown-text">Known issues and limitations</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-training" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Training</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-training">    
+        <li>
+    <a class="dropdown-item" href="../training/introductory_workshop.html">
+ <span class="dropdown-text">Workshop: CFRs in incomplete data</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../training/instructor_guide.html">
+ <span class="dropdown-text">Instructor guide</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../training/drc_case_study_en.html">
+ <span class="dropdown-text">Case study: DRC 2026 (EN)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../training/drc_case_study_fr.html">
+ <span class="dropdown-text">Étude de cas : RDC 2026 (FR)</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/rachelkoehler/ebola-outcome-analysis"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#abstract" id="toc-abstract" class="nav-link active" data-scroll-target="#abstract">Abstract</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">1. Introduction</a></li>
+  <li><a href="#methods" id="toc-methods" class="nav-link" data-scroll-target="#methods">2. Methods</a>
+  <ul class="collapse">
+  <li><a href="#data-sources-and-extraction" id="toc-data-sources-and-extraction" class="nav-link" data-scroll-target="#data-sources-and-extraction">2.1 Data sources and extraction</a></li>
+  <li><a href="#observational-analysis" id="toc-observational-analysis" class="nav-link" data-scroll-target="#observational-analysis">2.2 Observational analysis</a></li>
+  <li><a href="#simulation-study" id="toc-simulation-study" class="nav-link" data-scroll-target="#simulation-study">2.3 Simulation study</a></li>
+  <li><a href="#software" id="toc-software" class="nav-link" data-scroll-target="#software">2.4 Software</a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">3. Results</a>
+  <ul class="collapse">
+  <li><a href="#completeness-of-outcome-reporting" id="toc-completeness-of-outcome-reporting" class="nav-link" data-scroll-target="#completeness-of-outcome-reporting">3.1 Completeness of outcome reporting</a></li>
+  <li><a href="#cfr-estimates-and-their-dependence-on-assumptions" id="toc-cfr-estimates-and-their-dependence-on-assumptions" class="nav-link" data-scroll-target="#cfr-estimates-and-their-dependence-on-assumptions">3.2 CFR estimates and their dependence on assumptions</a></li>
+  <li><a href="#where-deaths-occurred-insp" id="toc-where-deaths-occurred-insp" class="nav-link" data-scroll-target="#where-deaths-occurred-insp">3.3 Where deaths occurred (INSP)</a></li>
+  <li><a href="#simulation-estimator-performance-synthetic-data" id="toc-simulation-estimator-performance-synthetic-data" class="nav-link" data-scroll-target="#simulation-estimator-performance-synthetic-data">3.4 Simulation: estimator performance (synthetic data)</a></li>
+  <li><a href="#subgroups" id="toc-subgroups" class="nav-link" data-scroll-target="#subgroups">3.5 Subgroups</a></li>
+  </ul></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">4. Discussion</a></li>
+  <li><a href="#supplementary-material" id="toc-supplementary-material" class="nav-link" data-scroll-target="#supplementary-material">Supplementary material</a></li>
+  <li><a href="#appendix-computational-environment" id="toc-appendix-computational-environment" class="nav-link" data-scroll-target="#appendix-computational-environment">Appendix: computational environment</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/rachelkoehler/ebola-outcome-analysis/blob/main/reports/manuscript.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/rachelkoehler/ebola-outcome-analysis/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Estimating Case Fatality Under Incomplete Outcome Ascertainment</h1>
+<p class="subtitle lead">An Epidemiological and Simulation-Based Analysis of the 2026 Bundibugyo Ebola Outbreak in the Democratic Republic of the Congo</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Rachel Koehler, MPH </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Last updated</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 8, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="callout callout-style-simple callout-note no-icon">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Data note.</strong> Sections 3.1–3.3 and 3.5 use published surveillance counts. Section 3.4 uses <strong>simulated</strong> patients. The two kinds of data are kept in separate folders and never combined. Code, data and tests: see the <a href="../index.html">repository README</a>.</p>
+</div>
+</div>
+</div>
+<section id="abstract" class="level1">
+<h1>Abstract</h1>
+<p><strong>Background.</strong> A case fatality ratio (CFR) estimated during an outbreak depends on how patients without a recorded outcome are handled. We examined how completely public reports tracked patient outcomes in the 2026 Bundibugyo virus disease (BVD) outbreak in the Democratic Republic of the Congo (DRC), and which CFR estimators remain accurate when outcomes are missing.</p>
+<p><strong>Methods.</strong></p>
+<ul>
+<li><strong>Data:</strong> we extracted cumulative confirmed cases, deaths, recoveries and patients in care from 14 WHO Disease Outbreak News reports (June–December 2026). We also used 9 daily situation reports from the DRC’s national public health institute (INSP), which record whether each death occurred in the community or in a treatment centre.</li>
+<li><strong>Observational analysis:</strong> we compared crude, resolved-outcome and delay-adjusted CFRs, derived bounds, and ran a two-way sensitivity analysis on unresolved patients.</li>
+<li><strong>Simulation:</strong> we simulated outbreaks calibrated to the observed case curve (true CFR 50%; 8 scenarios × 200 replicates) to compare crude, resolved, Aalen–Johansen competing-risks and multiple-imputation estimators. A further 18-cell grid tested sensitivity to the simulation’s own assumptions.</li>
+</ul>
+<p><strong>Results.</strong></p>
+<ul>
+<li><strong>Outcomes missing:</strong> as of 02 December 2026, 2,829 of 12,550 confirmed cases (22.5%) had no recorded outcome. 1,635 were reported neither as dead, recovered nor in care.</li>
+<li><strong>CFR estimates diverged:</strong> crude, delay-adjusted and resolved CFRs were 49.5%, 52.1% and 63.9%. The counts were consistent with any final CFR between 49.5% and 72.0%.</li>
+<li><strong>Community deaths:</strong> on the sampled days, 61% of confirmed deaths occurred in the community (range 36%–71%).</li>
+<li><strong>Simulation:</strong> the Aalen–Johansen estimator stayed within 2.3 percentage points of the truth in all main scenarios, against up to 22 points for the other estimators. This ranking held across the sensitivity grid. Multiple imputation, as specified, did not reduce bias.</li>
+</ul>
+<p><strong>Conclusions.</strong> During this outbreak, incomplete outcome ascertainment, not sampling error, dominated uncertainty in the CFR. Reports should state the CFR definition, show the share of unresolved cases, and give cumulative counts of community deaths and of confirmed patients in care. Agencies holding patient-level data should use competing-risks methods.</p>
+</section>
+<section id="introduction" class="level1">
+<h1>1. Introduction</h1>
+<p>Health officials need to know early in an Ebola response what share of infected people are dying. The case fatality ratio (CFR) feeds into:</p>
+<ul>
+<li>risk communication;</li>
+<li>staffing and bed planning;</li>
+<li>assessments of clinical care;</li>
+<li>interpretation of treatment and vaccine trials.</li>
+</ul>
+<p>The difficulty is that, during an outbreak, many confirmed patients don’t yet have a recorded outcome. The crude CFR implicitly treats all of them as survivors. The resolved-outcome CFR drops them. Neither assumption is generally correct.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>The 2026 BVD outbreak in the DRC is the country’s 17th Ebola disease outbreak and its largest. It was declared on 15 May 2026 and determined a public health emergency of international concern. No vaccine or therapeutic is licensed for Bundibugyo virus. The outbreak has affected provinces with armed conflict and population displacement.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p><strong>Prior work.</strong> Akem and Oben described crude and resolved-outcome CFRs and unresolved outcomes for the first four weeks of this outbreak (14 May – 11 June), reporting a crude CFR of 20.2%.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> We extend that work in four ways:</p>
+<ul>
+<li>covering the full outbreak to 2 December;</li>
+<li>separating unresolved cases into patients in care and patients unaccounted for;</li>
+<li>adding INSP data on where deaths occurred;</li>
+<li>testing estimators in a simulation calibrated to this outbreak.</li>
+</ul>
+<p><strong>Scope.</strong> This analysis is restricted to the DRC. Cases in Uganda and imported cases in other countries are excluded.</p>
+</section>
+<section id="methods" class="level1">
+<h1>2. Methods</h1>
+<p>Full definitions and assumptions are in the <a href="../documentation/methodology.html">methodology document</a>.</p>
+<section id="data-sources-and-extraction" class="level2">
+<h2 class="anchored" data-anchor-id="data-sources-and-extraction">2.1 Data sources and extraction</h2>
+<p>We hand-extracted DRC figures from WHO Disease Outbreak News reports and INSP daily situation reports (French). Each row in <code>data/raw/</code> records:</p>
+<ul>
+<li>the source URL;</li>
+<li>the source type (official or mirror);</li>
+<li>the access date;</li>
+<li>where on the page the figures came from.</li>
+</ul>
+<p>Every column is defined in <code>data/data_dictionary.csv</code>, and provenance is described in <a href="../documentation/data_provenance.html">Data provenance</a>. Only laboratory-confirmed cases were used.</p>
+<p><strong>Validation.</strong> Before analysis, automated checks confirmed:</p>
+<ul>
+<li>counts are non-negative;</li>
+<li>deaths plus recoveries (plus patients in care) never exceed cases;</li>
+<li>cumulative series never decrease;</li>
+<li>consecutive INSP reports reconcile.</li>
+</ul>
+<p>All checks passed.</p>
+</section>
+<section id="observational-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="observational-analysis">2.2 Observational analysis</h2>
+<p>With cases <em>C</em>, deaths <em>D</em>, recoveries <em>R</em> and unresolved <em>U</em> = <em>C</em> − <em>D</em> − <em>R</em>, we computed:</p>
+<ul>
+<li>crude CFR (<em>D</em>/<em>C</em>);</li>
+<li>resolved-outcome CFR (<em>D</em>/(<em>D</em>+<em>R</em>)), with a 95% Wilson interval;</li>
+<li>delay-adjusted CFR, <em>D</em>(<em>t</em>)/<em>C</em>(<em>t</em> − 10 days). The 10-day lag is assumed; lags of 0–21 days were examined;</li>
+<li>bounds from “all unresolved survive” to “all unresolved die”.</li>
+</ul>
+<p>Where patients in care (<em>I</em>) were reported, we computed unaccounted cases, <em>A</em> = <em>U</em> − <em>I</em>. A two-way sensitivity grid gave the final CFR implied by assumed death proportions among in-care and unaccounted patients.</p>
+<p>From INSP reports we calculated the share of each day’s deaths that were community deaths. We then derived an <em>approximate</em> resolved CFR among patients managed in treatment centres, under the three assumptions stated in the methodology document. For provinces and health workers we computed crude CFRs (and resolved CFRs where recoveries were reported), with Wilson intervals.</p>
+</section>
+<section id="simulation-study" class="level2">
+<h2 class="anchored" data-anchor-id="simulation-study">2.3 Simulation study</h2>
+<p>The design follows the ADEMP framework.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<ul>
+<li><strong>Data-generating mechanism.</strong> Synthetic cohorts of 1,500 patients:
+<ul>
+<li>notification dates drawn from the observed WHO case curve;</li>
+<li>outcome from a logistic model calibrated to a true CFR of 0.50;</li>
+<li>gamma-distributed times to death (mean 9 days) and recovery (21 days);</li>
+<li>exponential reporting delays (2 and 6 days);</li>
+<li>four loss-to-follow-up mechanisms: none; missing completely at random (MCAR); missing at random given province (MAR); and missing not at random with survivors lost more often (MNAR);</li>
+<li>analysis on 15 July (early) or 2 December (late).</li>
+</ul></li>
+<li><strong>Estimand.</strong> The population probability of death among confirmed cases (0.50).</li>
+<li><strong>Estimators.</strong>
+<ul>
+<li>crude CFR;</li>
+<li>resolved-outcome CFR;</li>
+<li>Aalen–Johansen cumulative incidence of death at 60 days, treating death and recovery as competing risks;</li>
+<li>multiple imputation by chained equations (<em>m</em> = 5, Rubin’s rules).</li>
+</ul></li>
+<li><strong>Performance measures.</strong> Bias, Monte Carlo standard error (MCSE), RMSE and 95% CI coverage, over 200 replicates per scenario (MCSE of bias ≤ 0.12 percentage points).</li>
+<li><strong>Sensitivity of the simulation.</strong> At the late date, the loss rate (5–30%) and recovery reporting delay (3–12 days) were varied under MCAR and MNAR, with 100 replicates per cell.</li>
+</ul>
+</section>
+<section id="software" class="level2">
+<h2 class="anchored" data-anchor-id="software">2.4 Software</h2>
+<ul>
+<li><strong>R and packages:</strong> R 4.6.2 with dependencies pinned via <code>renv</code>. Analyses use <code>survival</code>, <code>mice</code> and <code>boot</code>.</li>
+<li><strong>Pipeline:</strong> orchestrated with <code>targets</code>.</li>
+<li><strong>Tests:</strong> functions are unit-tested with <code>testthat</code>, and continuous integration runs on GitHub Actions.</li>
+<li><strong>Code:</strong> all analysis code is in the repository.</li>
+</ul>
+</section>
+</section>
+<section id="results" class="level1">
+<h1>3. Results</h1>
+<section id="completeness-of-outcome-reporting" class="level2">
+<h2 class="anchored" data-anchor-id="completeness-of-outcome-reporting">3.1 Completeness of outcome reporting</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_outcome_composition</span>(metrics)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-composition" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-composition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="manuscript_files/figure-html/fig-composition-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-composition-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Outcome status of cumulative confirmed cases, by WHO report.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>As of 02 December 2026, WHO reported 12,550 confirmed cases, 6,209 deaths and 3,512 recoveries. That left 2,829 cases (22.5%) without a recorded outcome. The same report listed 1,194 patients in isolation or treatment. So 1,635 cases (13.0%) were <strong>not reported</strong> as dead, recovered or in care.</p>
+<p>The aggregate figures can’t tell us what happened to these patients. Possible explanations include:</p>
+<ul>
+<li>reporting lag;</li>
+<li>discharges not yet recorded;</li>
+<li>deaths not linked to the original case record;</li>
+<li>genuine loss to follow-up;</li>
+<li>definitional differences in what counts as “in care”.</li>
+</ul>
+<p>Outcome completeness rose from 35% (17 June) to 77% (2 December), but stayed below 80% throughout.</p>
+</section>
+<section id="cfr-estimates-and-their-dependence-on-assumptions" class="level2">
+<h2 class="anchored" data-anchor-id="cfr-estimates-and-their-dependence-on-assumptions">3.2 CFR estimates and their dependence on assumptions</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_cfr_definitions</span>(metrics, lag10)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-definitions" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-definitions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="manuscript_files/figure-html/fig-definitions-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-definitions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Crude, delay-adjusted and resolved-outcome CFR over time. Grey band: all final CFRs consistent with the reported counts.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>On 2 December the estimates were:</p>
+<ul>
+<li>crude: 49.5%;</li>
+<li>delay-adjusted: 52.1%;</li>
+<li>resolved: 63.9% (95% Wilson CI 62.9%–64.8%).</li>
+</ul>
+<p>The Wilson interval spans less than two percentage points, while the bounds span 23. The low crude CFR on 6 June (17.7%) is consistent with right-censoring early in the epidemic, although changes in ascertainment may also have contributed.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_sensitivity_heatmap</span>(<span class="fu">sensitivity_grid</span>(latest), latest, cc<span class="sc">$</span>cfr_in_care[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>)])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-sens" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sens-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="manuscript_files/figure-html/fig-sens-1.png" class="img-fluid figure-img" width="912">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sens-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Implied final CFR under assumed death proportions among in-care (y) and unaccounted (x) patients, 2 December. Orange box: approximate CFR among treatment-centre patients (Section 3.3).
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Because the unaccounted group is larger than the in-care group, assumptions about it move the final CFR more.</p>
+</section>
+<section id="where-deaths-occurred-insp" class="level2">
+<h2 class="anchored" data-anchor-id="where-deaths-occurred-insp">3.3 Where deaths occurred (INSP)</h2>
+<p>On the 9 sampled days, 61% of confirmed deaths were community deaths (range 36%–71%). These are patients first confirmed by a post-mortem swab, who entered surveillance already deceased.</p>
+<p>If that share applied to cumulative deaths, the approximate resolved CFR among patients managed in treatment centres would be 41% (range 34%–53%). This is a rough, assumption-dependent range (see methodology §2), not an estimate of treatment effectiveness.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_community_deaths</span>(insp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-community" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-community-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="manuscript_files/figure-html/fig-community-1.png" class="img-fluid figure-img" width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-community-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Deaths in the previous 24 hours by place of death, sampled INSP reports.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>INSP’s daily count of patients in isolation was not stable. It rose by 330 between consecutive days when 72 new cases were confirmed, and one report shows it included 528 suspected patients. Unaccounted counts derived from it should therefore be read with caution.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_insp_tracking</span>(<span class="fu">insp_metrics</span>(insp))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-insp" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-insp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="manuscript_files/figure-html/fig-insp-1.png" class="img-fluid figure-img" width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-insp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Unresolved confirmed cases vs patients reported in isolation, INSP reports.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="simulation-estimator-performance-synthetic-data" class="level2">
+<h2 class="anchored" data-anchor-id="simulation-estimator-performance-synthetic-data">3.4 Simulation: estimator performance (synthetic data)</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_bias_heatmap</span>(mc_sum)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-bias" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="manuscript_files/figure-html/fig-bias-1.png" class="img-fluid figure-img" width="960">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bias-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Bias (percentage points) and 95% CI coverage of each estimator, by loss mechanism and analysis date. SIMULATED data; true CFR = 50%.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Crude CFR</strong> was biased downward, most strongly early: -12 points on 15 July with no loss to follow-up.</li>
+<li><strong>Resolved CFR</strong> was biased upward, by up to +17 points. In the simulation this happens because deaths occur and are reported sooner than recoveries, so resolved patients over-represent deaths.</li>
+<li><strong>Aalen–Johansen</strong> had absolute bias ≤ 2.3 points in every scenario.
+<ul>
+<li>Residual downward bias early on comes from deaths not yet reported.</li>
+<li>Upward bias under MNAR comes from informative censoring.</li>
+<li>Early under MNAR, near-zero bias reflects two opposing errors offsetting each other.</li>
+</ul></li>
+<li><strong>Multiple imputation, as specified,</strong> inherited the resolved CFR’s bias, because resolution depended on the outcome and on its timing.</li>
+<li><strong>Coverage.</strong> The 95% CIs for the crude and resolved CFRs almost never contained the truth: bias, not variance, dominated their error.</li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_parameter_sensitivity</span>(psens)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-param" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-param-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="manuscript_files/figure-html/fig-param-1.png" class="img-fluid figure-img" width="960">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-param-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: Sensitivity of estimator bias to the simulation’s assumed loss rate and recovery reporting delay (2 December, 100 replicates per cell). SIMULATED data.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Across the sensitivity grid, the Aalen–Johansen estimator’s bias stayed within 1.2 points under MCAR. Under MNAR it rose to 3.6 points at 30% loss. The resolved CFR and multiple imputation were biased upward in every cell, and the crude CFR downward in every cell. The ranking of estimators was unchanged.</p>
+</section>
+<section id="subgroups" class="level2">
+<h2 class="anchored" data-anchor-id="subgroups">3.5 Subgroups</h2>
+<p><strong>Health workers.</strong> As of 09 August, 155 health workers had confirmed infection.</p>
+<ul>
+<li><strong>Crude CFR:</strong> 29%, against 47% for all cases.</li>
+<li><strong>Resolved CFR:</strong> 40% against 69%.</li>
+</ul>
+<p>Possible explanations include earlier presentation and care, differences in age or health, and greater testing of mild infections. The data cannot separate these. Health-worker outcomes were not reported by WHO after mid-August.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_hcw_comparison</span>(hcw_cmp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-hcw" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hcw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="manuscript_files/figure-html/fig-hcw-1.png" class="img-fluid figure-img" width="768">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hcw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: CFR among health workers vs all confirmed cases.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Provinces.</strong> On 2 December, the reported crude CFR was:</p>
+<ul>
+<li>Nord-Kivu: 56.8% (95% CI 55.1%–58.4%);</li>
+<li>Ituri: 47.3% (46.2%–48.4%).</li>
+</ul>
+<p>Nord-Kivu had a larger share of recently notified cases (14% vs 5%). Recency alone would tend to <em>lower</em> its crude CFR. Differences in ascertainment, community deaths and access to care may also contribute. Recoveries by province were not published, so only crude CFRs could be compared.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_province_heatmap</span>(prov)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="fig-prov" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-prov-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="manuscript_files/figure-html/fig-prov-1.png" class="img-fluid figure-img" width="864">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-prov-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: Reported crude CFR by province.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="discussion" class="level1">
+<h1>4. Discussion</h1>
+<p><strong>Main findings.</strong> Throughout this outbreak, roughly one in five confirmed cases had no recorded outcome. The CFR therefore depended more on assumptions about those patients than on statistical precision: on 2 December, plausible values ranged from about 50% to 72%.</p>
+<p>The simulation shows that conventional ratio estimators can be biased by more than 10 points while reporting narrow confidence intervals. A competing-risks approach, which uses each patient’s observed follow-up time, performed best. However, it requires patient-level data, which is not public.</p>
+<p><strong>Health system and response context.</strong> Several response challenges reported for this outbreak plausibly affect outcome ascertainment:</p>
+<ul>
+<li><strong>Insecurity and displacement</strong> in Ituri, Haut-Uélé and Nord-Kivu, including suspended activities in Bafwasende.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a><a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a></li>
+<li><strong>Contact follow-up of 79–84%,</strong> below the 95% target and lowest in Nord-Kivu.<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></li>
+<li><strong>Health-worker strikes and delayed payment</strong> of field workers.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a><a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></li>
+<li><strong>Limited transport, connectivity and laboratory capacity.</strong><a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a></li>
+</ul>
+<p>The high share of community deaths is consistent with late presentation or missed cases. However, our data cannot establish which of these mechanisms produced the gaps we observed. A practical consequence is that CFR estimates may be least reliable where the response faces the greatest constraints.</p>
+<p><strong>Implications for reporting.</strong></p>
+<ol type="1">
+<li>State the CFR definition.</li>
+<li>Report the share of cases without an outcome, and show a range during active transmission.</li>
+<li>Report cumulative community and treatment-centre deaths.</li>
+<li>Report confirmed patients in care, using a fixed definition.</li>
+<li>Keep reporting subgroup outcomes.</li>
+<li>Where line lists exist, estimate CFR with competing-risks methods, with sensitivity analyses for outcome-dependent loss.</li>
+</ol>
+<p><strong>Strengths and limitations.</strong></p>
+<p><em>Strengths:</em></p>
+<ul>
+<li>the full outbreak period;</li>
+<li>two independent public sources;</li>
+<li>row-level source citation;</li>
+<li>automated validation;</li>
+<li>a pre-specified simulation with Monte Carlo error reported and its own assumptions tested.</li>
+</ul>
+<p><em>Limitations:</em></p>
+<ul>
+<li><strong>Data:</strong> hand transcription without double entry, confirmed cases only, an undefined “recovery”, a small non-random INSP sample, and an unstable “in isolation” definition.</li>
+<li><strong>Simulation:</strong> parameters are assumptions, and conclusions are conditional on the data-generating mechanism.</li>
+<li><strong>Interpretation:</strong> links between response gaps and tracking are ecological.</li>
+</ul>
+<p>See <a href="../documentation/known_issues.html">Known issues</a>.</p>
+</section>
+<section id="supplementary-material" class="level1">
+<h1>Supplementary material</h1>
+<p>Validation tables, full simulation results, lag sensitivity and bootstrap checks are in the <a href="../reports/supplementary.html">Supplementary Material</a>.</p>
+</section>
+<section id="appendix-computational-environment" class="level1">
+<h1>Appendix: computational environment</h1>
+<details>
+<summary>
+sessionInfo()
+</summary>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>R version 4.6.2 (2026-10-29)
+Platform: x86_64-pc-linux-gnu
+Running under: Ubuntu 26.04.1 LTS
+
+Matrix products: default
+BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
+LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
+
+locale:
+ [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
+ [4] LC_COLLATE=C.UTF-8     LC_MONETARY=C.UTF-8    LC_MESSAGES=C.UTF-8   
+ [7] LC_PAPER=C.UTF-8       LC_NAME=C              LC_ADDRESS=C          
+[10] LC_TELEPHONE=C         LC_MEASUREMENT=C.UTF-8 LC_IDENTIFICATION=C   
+
+time zone: UTC
+tzcode source: system (glibc)
+
+attached base packages:
+[1] stats     graphics  grDevices datasets  utils     methods   base     
+
+other attached packages:
+[1] dplyr_1.2.1        bvdmortality_0.1.0 testthat_3.3.2    
+
+loaded via a namespace (and not attached):
+ [1] generics_0.1.4     tidyr_1.3.2        renv_1.3.1         lattice_0.23-1    
+ [5] hms_1.1.4          digest_0.6.39      magrittr_2.0.5     evaluate_1.0.5    
+ [9] grid_4.6.2         RColorBrewer_1.1-3 mice_3.20.0        pkgload_1.5.3     
+[13] fastmap_1.2.0      Matrix_1.7-6       rprojroot_2.1.1    jsonlite_2.0.0    
+[17] pkgbuild_1.4.8     brio_1.1.5         nnet_7.3-21        backports_1.5.1   
+[21] survival_3.8-13    purrr_1.2.2        scales_1.4.0       cli_3.6.6         
+[25] crayon_1.5.3       rlang_1.3.0        bit64_4.8.6        splines_4.6.2     
+[29] withr_3.0.3        yaml_2.3.12        otel_0.3.0         parallel_4.6.2    
+[33] tools_4.6.2        tzdb_0.5.0         ggplot2_4.0.5      boot_1.3-32       
+[37] broom_1.0.13       vctrs_0.7.3        R6_2.6.1           rpart_4.1.27      
+[41] lifecycle_1.0.5    bit_4.6.0          htmlwidgets_1.6.4  vroom_1.7.1       
+[45] pkgconfig_2.0.3    desc_1.4.3         pillar_1.11.1      gtable_0.3.6      
+[49] glue_1.8.1         Rcpp_1.1.2         xfun_0.63          tibble_3.3.1      
+[53] tidyselect_1.2.1   knitr_1.52         farver_2.1.2       htmltools_0.5.9   
+[57] patchwork_1.3.2    labeling_0.4.3     rmarkdown_2.32     readr_2.2.0       
+[61] compiler_4.6.2     S7_1.0.1          </code></pre>
+</div>
+</div>
+</details>
+</section>
+<section id="references" class="level1">
+<h1>References</h1>
+
+
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>Ghani AC, et al.&nbsp;Methods for estimating the case fatality ratio for a novel, emerging infectious disease. <em>Am J Epidemiol</em>. 2005;162(5):479–486.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>World Health Organization. Disease Outbreak News: Ebola disease caused by Bundibugyo virus – Democratic Republic of the Congo (DON632), 4 December 2026.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Akem TE, Oben EC. Detected case growth and outcome heterogeneity during the 2026 Bundibugyo virus disease outbreak in the Democratic Republic of the Congo and Uganda. <em>BMC Infect Dis</em>. 2026. doi:10.1186/s12879-026-14440-x.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>Morris TP, White IR, Crowther MJ. Using simulation studies to evaluate statistical methods. <em>Stat Med</em>. 2019;38(11):2074–2102.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn5"><p>World Health Organization. Disease Outbreak News: Ebola disease caused by Bundibugyo virus – Democratic Republic of the Congo (DON632), 4 December 2026.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn6"><p>WHO Regional Office for Africa. Bundibugyo virus disease outbreak, Weekly External Situation Report 25 (data as of 7 November 2026).<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn7"><p>World Health Organization. Disease Outbreak News: Ebola disease caused by Bundibugyo virus – Democratic Republic of the Congo (DON632), 4 December 2026.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn8"><p>World Health Organization. Disease Outbreak News: Ebola disease caused by Bundibugyo virus – Democratic Republic of the Congo (DON632), 4 December 2026.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn9"><p>WHO Regional Office for Africa. Bundibugyo virus disease outbreak, Weekly External Situation Report 25 (data as of 7 November 2026).<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn10"><p>World Health Organization. Disease Outbreak News: Ebola disease caused by Bundibugyo virus – Democratic Republic of the Congo (DON632), 4 December 2026.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/rachelkoehler\.github\.io\/ebola-outcome-analysis\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Rachel Koehler, MPH · MIT License</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/rachelkoehler/ebola-outcome-analysis/blob/main/reports/manuscript.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/rachelkoehler/ebola-outcome-analysis/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p>Built with R, targets and Quarto</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
