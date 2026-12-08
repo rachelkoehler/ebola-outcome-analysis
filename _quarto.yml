@@ -1,0 +1,67 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - reports/manuscript.qmd
+    - reports/supplementary.qmd
+    - documentation/methodology.md
+    - documentation/data_provenance.md
+    - documentation/known_issues.md
+    - training/introductory_workshop.qmd
+    - training/instructor_guide.md
+    - training/drc_case_study_en.qmd
+    - training/drc_case_study_fr.qmd
+  resources:
+    - figures/
+    - data/data_dictionary.csv
+
+website:
+  title: "Ebola Outcome Analysis"
+  site-url: https://rachelkoehler.github.io/ebola-outcome-analysis/
+  repo-url: https://github.com/rachelkoehler/ebola-outcome-analysis
+  repo-actions: [source, issue]
+  page-footer:
+    left: "Rachel Koehler, MPH · MIT License"
+    right: "Built with R, targets and Quarto"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - text: Reports
+        menu:
+          - href: reports/manuscript.qmd
+            text: Manuscript
+          - href: reports/supplementary.qmd
+            text: Supplementary material
+      - text: Methods & data
+        menu:
+          - href: documentation/methodology.md
+          - href: documentation/data_provenance.md
+          - href: documentation/known_issues.md
+      - text: Training
+        menu:
+          - href: training/introductory_workshop.qmd
+            text: "Workshop: CFRs in incomplete data"
+          - href: training/instructor_guide.md
+            text: Instructor guide
+          - href: training/drc_case_study_en.qmd
+            text: "Case study: DRC 2026 (EN)"
+          - href: training/drc_case_study_fr.qmd
+            text: "Étude de cas : RDC 2026 (FR)"
+    right:
+      - icon: github
+        href: https://github.com/rachelkoehler/ebola-outcome-analysis
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    embed-resources: false
+
+language:
+  title-block-published: "Last updated"
+
+execute:
+  warning: false
+  message: false

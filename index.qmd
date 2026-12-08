@@ -1,0 +1,40 @@
+---
+title: "Estimating Case Fatality Under Incomplete Outcome Ascertainment"
+subtitle: "An Epidemiological and Simulation-Based Analysis of the 2026 Bundibugyo Ebola Outbreak in the Democratic Republic of the Congo"
+author: "Rachel Koehler, MPH"
+date: last-modified
+toc: false
+---
+
+During an outbreak, a case fatality ratio depends on what you assume about patients who
+don't have a recorded outcome yet. This project measures how complete outcome reporting was
+in the 2026 Bundibugyo Ebola outbreak in the DRC. It then tests, by simulation, which
+estimators stay accurate when outcomes are missing.
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-6}
+![Crude, delay-adjusted and resolved CFR diverge; the grey band is every final CFR still consistent with the counts.](figures/obs_03_cfr_definitions.png)
+:::
+::: {.g-col-12 .g-col-md-6}
+![In simulation, only the competing-risks estimator stays close to the true CFR.](figures/sim_02_bias_heatmap.png)
+:::
+:::
+
+## Start here
+
+- **[Manuscript](reports/manuscript.qmd)**: abstract, methods, results, discussion.
+- **[Supplementary material](reports/supplementary.qmd)**: validation checks, full simulation tables, session info.
+- **[Methodology](documentation/methodology.md)** · **[Data provenance](documentation/data_provenance.md)** · **[Known issues](documentation/known_issues.md)**
+- **[Workshop: Understanding CFRs in Incomplete Health Data](training/introductory_workshop.qmd)**, with an [instructor guide](training/instructor_guide.md).
+
+## Key findings (DRC, as of 2 December 2026)
+
+- 22.5% of 12,550 confirmed cases had no recorded outcome. 1,635 were reported neither as dead,
+  recovered nor in care.
+- The crude CFR was 49.5% and the resolved CFR 63.9%. Final values anywhere from 49.5% to 72.0%
+  were consistent with the counts.
+- In simulation, the crude CFR was biased by −3 to −14 points and the resolved CFR by +2 to +17.
+  The Aalen–Johansen estimator stayed within about 2 points of the truth.
+
+Observational and **simulated** data are kept separate throughout. Code and data are on
+[GitHub](https://github.com/rachelkoehler/ebola-outcome-analysis).

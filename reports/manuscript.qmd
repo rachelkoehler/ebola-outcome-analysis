@@ -1,0 +1,453 @@
+---
+title: "Estimating Case Fatality Under Incomplete Outcome Ascertainment"
+subtitle: "An Epidemiological and Simulation-Based Analysis of the 2026 Bundibugyo Ebola Outbreak in the Democratic Republic of the Congo"
+author: "Rachel Koehler, MPH"
+date: last-modified
+language:
+  title-block-published: "Last updated"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-fold: true
+    code-summary: "Show code"
+    fig-width: 8
+    fig-height: 5
+execute:
+  warning: false
+  message: false
+---
+
+```{r setup}
+#| include: false
+suppressMessages(pkgload::load_all(here_root <- {
+  d <- normalizePath(getwd()); while (!file.exists(file.path(d, "DESCRIPTION"))) d <- dirname(d); d
+}, quiet = TRUE))
+options(bvdmortality.root = here_root)
+library(dplyr)
+pct <- function(x, d = 1) scales::percent(x, accuracy = 10^-d)
+num <- scales::label_comma()
+pp <- function(x) sprintf("%+.0f", 100 * x)
+
+# observational (cheap, recomputed from data/raw)
+snapshots <- read_who_snapshots()
+metrics <- compute_outcome_metrics(snapshots)
+latest <- slice_max(metrics, data_as_of, n = 1)
+lag10 <- lagged_cfr(snapshots, 10)
+insp <- read_insp_sitreps()
+ps <- pooled_community_share(insp)
+cc <- care_cfr(latest$confirmed_deaths, latest$recoveries, c(ps$max, ps$pooled, ps$min))
+hcw <- hcw_metrics(read_who_health_workers())
+hcw_cmp <- compare_hcw_overall(hcw, metrics)
+hcw_last <- slice_max(hcw, data_as_of, n = 1)
+all_last <- filter(hcw_cmp, group == "All confirmed cases") |> slice_max(data_as_of, n = 1)
+prov <- province_metrics(read_who_provinces())
+prov_last <- filter(prov, data_as_of == max(data_as_of))
+pv <- function(x, col = "crude_cfr") prov_last[[col]][prov_last$province == x]
+
+# synthetic (read from data/processed/synthetic - produced by the pipeline, not recomputed here)
+mc_sum <- summarise_monte_carlo(readRDS(processed_path("synthetic", "simulation_results.rds")))
+psens <- readr::read_csv(processed_path("synthetic", "parameter_sensitivity_summary.csv"), show_col_types = FALSE)
+g <- function(mech, date, est, col = "bias") {
+  mc_sum |> filter(mechanism == mech, analysis_date == as.Date(date), estimator == est) |> pull({{ col }})
+}
+aj <- "Competing risks (Aalen-Johansen)"
+aj_max <- max(abs(mc_sum$bias[mc_sum$estimator == aj]))
+other_max <- max(abs(mc_sum$bias[mc_sum$estimator != aj]))
+```
+
+::: {.callout-note appearance="minimal"}
+**Data note.** Sections 3.1–3.3 and 3.5 use published surveillance counts. Section 3.4 uses
+**simulated** patients. The two kinds of data are kept in separate folders and never combined.
+Code, data and tests: see the [repository README](../index.qmd).
+:::
+
+# Abstract
+
+**Background.** A case fatality ratio (CFR) estimated during an outbreak depends on how
+patients without a recorded outcome are handled. We examined how completely public reports
+tracked patient outcomes in the 2026 Bundibugyo virus disease (BVD) outbreak in the
+Democratic Republic of the Congo (DRC), and which CFR estimators remain accurate when outcomes
+are missing.
+
+**Methods.**
+
+- **Data:** we extracted cumulative confirmed cases, deaths, recoveries and patients in care
+  from `r nrow(snapshots)` WHO Disease Outbreak News reports (June–December 2026). We also used
+  `r nrow(insp)` daily situation reports from the DRC's national public health institute (INSP),
+  which record whether each death occurred in the community or in a treatment centre.
+- **Observational analysis:** we compared crude, resolved-outcome and delay-adjusted CFRs,
+  derived bounds, and ran a two-way sensitivity analysis on unresolved patients.
+- **Simulation:** we simulated outbreaks calibrated to the observed case curve (true CFR 50%;
+  8 scenarios × 200 replicates) to compare crude, resolved, Aalen–Johansen competing-risks and
+  multiple-imputation estimators. A further 18-cell grid tested sensitivity to the simulation's
+  own assumptions.
+
+**Results.**
+
+- **Outcomes missing:** as of `r format(latest$data_as_of, "%d %B %Y")`,
+  `r num(latest$unresolved)` of `r num(latest$confirmed_cases)` confirmed cases
+  (`r pct(latest$pct_unresolved)`) had no recorded outcome. `r num(latest$unaccounted)` were
+  reported neither as dead, recovered nor in care.
+- **CFR estimates diverged:** crude, delay-adjusted and resolved CFRs were
+  `r pct(latest$crude_cfr)`, `r pct(filter(lag10, report_id == latest$report_id)$lagged_cfr)` and
+  `r pct(latest$resolved_cfr)`. The counts were consistent with any final CFR between
+  `r pct(latest$cfr_lower_bound)` and `r pct(latest$cfr_upper_bound)`.
+- **Community deaths:** on the sampled days, `r pct(ps$pooled, 0)` of confirmed deaths occurred
+  in the community (range `r pct(ps$min, 0)`–`r pct(ps$max, 0)`).
+- **Simulation:** the Aalen–Johansen estimator stayed within `r round(100 * aj_max, 1)`
+  percentage points of the truth in all main scenarios, against up to
+  `r round(100 * other_max)` points for the other estimators. This ranking held across the
+  sensitivity grid. Multiple imputation, as specified, did not reduce bias.
+
+**Conclusions.** During this outbreak, incomplete outcome ascertainment, not sampling error,
+dominated uncertainty in the CFR. Reports should state the CFR definition, show the share of
+unresolved cases, and give cumulative counts of community deaths and of confirmed patients in
+care. Agencies holding patient-level data should use competing-risks methods.
+
+# 1. Introduction
+
+Health officials need to know early in an Ebola response what share of infected people are
+dying. The case fatality ratio (CFR) feeds into:
+
+- risk communication;
+- staffing and bed planning;
+- assessments of clinical care;
+- interpretation of treatment and vaccine trials.
+
+The difficulty is that, during an outbreak, many confirmed patients don't yet have a recorded
+outcome. The crude CFR implicitly treats all of them as survivors. The resolved-outcome CFR
+drops them. Neither assumption is generally correct.[^1]
+
+The 2026 BVD outbreak in the DRC is the country's 17th Ebola disease outbreak and its largest.
+It was declared on 15 May 2026 and determined a public health emergency of international
+concern. No vaccine or therapeutic is licensed for Bundibugyo virus. The outbreak has affected
+provinces with armed conflict and population displacement.[^2]
+
+**Prior work.** Akem and Oben described crude and resolved-outcome CFRs and unresolved
+outcomes for the first four weeks of this outbreak (14 May – 11 June), reporting a crude CFR
+of 20.2%.[^3] We extend that work in four ways:
+
+- covering the full outbreak to 2 December;
+- separating unresolved cases into patients in care and patients unaccounted for;
+- adding INSP data on where deaths occurred;
+- testing estimators in a simulation calibrated to this outbreak.
+
+**Scope.** This analysis is restricted to the DRC. Cases in Uganda and imported cases in
+other countries are excluded.
+
+# 2. Methods
+
+Full definitions and assumptions are in the [methodology document](../documentation/methodology.md).
+
+## 2.1 Data sources and extraction
+
+We hand-extracted DRC figures from WHO Disease Outbreak News reports and INSP daily situation
+reports (French). Each row in `data/raw/` records:
+
+- the source URL;
+- the source type (official or mirror);
+- the access date;
+- where on the page the figures came from.
+
+Every column is defined in `data/data_dictionary.csv`, and provenance is described in
+[Data provenance](../documentation/data_provenance.md). Only laboratory-confirmed cases were used.
+
+**Validation.** Before analysis, automated checks confirmed:
+
+- counts are non-negative;
+- deaths plus recoveries (plus patients in care) never exceed cases;
+- cumulative series never decrease;
+- consecutive INSP reports reconcile.
+
+All checks passed.
+
+## 2.2 Observational analysis
+
+With cases *C*, deaths *D*, recoveries *R* and unresolved *U* = *C* − *D* − *R*, we computed:
+
+- crude CFR (*D*/*C*);
+- resolved-outcome CFR (*D*/(*D*+*R*)), with a 95% Wilson interval;
+- delay-adjusted CFR, *D*(*t*)/*C*(*t* − 10 days). The 10-day lag is assumed; lags of 0–21 days
+  were examined;
+- bounds from "all unresolved survive" to "all unresolved die".
+
+Where patients in care (*I*) were reported, we computed unaccounted cases, *A* = *U* − *I*. A
+two-way sensitivity grid gave the final CFR implied by assumed death proportions among in-care
+and unaccounted patients.
+
+From INSP reports we calculated the share of each day's deaths that were community deaths.
+We then derived an *approximate* resolved CFR among patients managed in treatment centres,
+under the three assumptions stated in the methodology document. For provinces and health
+workers we computed crude CFRs (and resolved CFRs where recoveries were reported), with Wilson
+intervals.
+
+## 2.3 Simulation study
+
+The design follows the ADEMP framework.[^4]
+
+- **Data-generating mechanism.** Synthetic cohorts of 1,500 patients:
+  - notification dates drawn from the observed WHO case curve;
+  - outcome from a logistic model calibrated to a true CFR of 0.50;
+  - gamma-distributed times to death (mean 9 days) and recovery (21 days);
+  - exponential reporting delays (2 and 6 days);
+  - four loss-to-follow-up mechanisms: none; missing completely at random (MCAR); missing at
+    random given province (MAR); and missing not at random with survivors lost more often (MNAR);
+  - analysis on 15 July (early) or 2 December (late).
+- **Estimand.** The population probability of death among confirmed cases (0.50).
+- **Estimators.**
+  - crude CFR;
+  - resolved-outcome CFR;
+  - Aalen–Johansen cumulative incidence of death at 60 days, treating death and recovery as
+    competing risks;
+  - multiple imputation by chained equations (*m* = 5, Rubin's rules).
+- **Performance measures.** Bias, Monte Carlo standard error (MCSE), RMSE and 95% CI coverage,
+  over 200 replicates per scenario (MCSE of bias ≤ 0.12 percentage points).
+- **Sensitivity of the simulation.** At the late date, the loss rate (5–30%) and recovery
+  reporting delay (3–12 days) were varied under MCAR and MNAR, with 100 replicates per cell.
+
+## 2.4 Software
+
+- **R and packages:** R 4.6.2 with dependencies pinned via `renv`. Analyses use `survival`,
+  `mice` and `boot`.
+- **Pipeline:** orchestrated with `targets`.
+- **Tests:** functions are unit-tested with `testthat`, and continuous integration runs on
+  GitHub Actions.
+- **Code:** all analysis code is in the repository.
+
+# 3. Results
+
+## 3.1 Completeness of outcome reporting
+
+```{r fig-composition}
+#| fig-cap: "Outcome status of cumulative confirmed cases, by WHO report."
+plot_outcome_composition(metrics)
+```
+
+As of `r format(latest$data_as_of, "%d %B %Y")`, WHO reported `r num(latest$confirmed_cases)`
+confirmed cases, `r num(latest$confirmed_deaths)` deaths and `r num(latest$recoveries)`
+recoveries. That left `r num(latest$unresolved)` cases (`r pct(latest$pct_unresolved)`)
+without a recorded outcome. The same report listed `r num(latest$in_care)` patients in
+isolation or treatment. So `r num(latest$unaccounted)` cases
+(`r pct(latest$unaccounted / latest$confirmed_cases)`) were **not reported** as dead, recovered
+or in care.
+
+The aggregate figures can't tell us what happened to these patients. Possible explanations
+include:
+
+- reporting lag;
+- discharges not yet recorded;
+- deaths not linked to the original case record;
+- genuine loss to follow-up;
+- definitional differences in what counts as "in care".
+
+Outcome completeness rose from
+`r pct(metrics$pct_resolved[!is.na(metrics$pct_resolved)][1], 0)` (17 June) to
+`r pct(latest$pct_resolved, 0)` (2 December), but stayed below 80% throughout.
+
+## 3.2 CFR estimates and their dependence on assumptions
+
+```{r fig-definitions}
+#| fig-cap: "Crude, delay-adjusted and resolved-outcome CFR over time. Grey band: all final CFRs consistent with the reported counts."
+plot_cfr_definitions(metrics, lag10)
+```
+
+On 2 December the estimates were:
+
+- crude: `r pct(latest$crude_cfr)`;
+- delay-adjusted: `r pct(filter(lag10, report_id == latest$report_id)$lagged_cfr)`;
+- resolved: `r pct(latest$resolved_cfr)` (95% Wilson CI `r pct(latest$resolved_cfr_lo)`–`r pct(latest$resolved_cfr_hi)`).
+
+The Wilson interval spans less than two percentage points, while the bounds span
+`r round(100 * (latest$cfr_upper_bound - latest$cfr_lower_bound))`. The low crude CFR on 6 June
+(`r pct(metrics$crude_cfr[1])`) is consistent with right-censoring early in the epidemic,
+although changes in ascertainment may also have contributed.
+
+```{r fig-sens}
+#| fig-width: 9.5
+#| fig-height: 7
+#| fig-cap: "Implied final CFR under assumed death proportions among in-care (y) and unaccounted (x) patients, 2 December. Orange box: approximate CFR among treatment-centre patients (Section 3.3)."
+plot_sensitivity_heatmap(sensitivity_grid(latest), latest, cc$cfr_in_care[c(1, 3)])
+```
+
+Because the unaccounted group is larger than the in-care group, assumptions about it move the
+final CFR more.
+
+## 3.3 Where deaths occurred (INSP)
+
+On the `r ps$n_reports` sampled days, `r pct(ps$pooled, 0)` of confirmed deaths were community
+deaths (range `r pct(ps$min, 0)`–`r pct(ps$max, 0)`). These are patients first confirmed by a
+post-mortem swab, who entered surveillance already deceased.
+
+If that share applied to cumulative deaths, the approximate resolved CFR among patients managed
+in treatment centres would be `r pct(cc$cfr_in_care[2], 0)` (range `r pct(cc$cfr_in_care[1], 0)`–`r pct(cc$cfr_in_care[3], 0)`).
+This is a rough, assumption-dependent range (see methodology §2), not an estimate of treatment
+effectiveness.
+
+```{r fig-community}
+#| fig-width: 9
+#| fig-cap: "Deaths in the previous 24 hours by place of death, sampled INSP reports."
+plot_community_deaths(insp)
+```
+
+INSP's daily count of patients in isolation was not stable. It rose by 330 between consecutive
+days when 72 new cases were confirmed, and one report shows it included 528 suspected patients.
+Unaccounted counts derived from it should therefore be read with caution.
+
+```{r fig-insp}
+#| fig-width: 9
+#| fig-cap: "Unresolved confirmed cases vs patients reported in isolation, INSP reports."
+plot_insp_tracking(insp_metrics(insp))
+```
+
+## 3.4 Simulation: estimator performance (synthetic data)
+
+```{r fig-bias}
+#| fig-width: 10
+#| fig-height: 5.2
+#| fig-cap: "Bias (percentage points) and 95% CI coverage of each estimator, by loss mechanism and analysis date. SIMULATED data; true CFR = 50%."
+plot_bias_heatmap(mc_sum)
+```
+
+- **Crude CFR** was biased downward, most strongly early: `r pp(g("none", "2026-07-15", "Crude (D / C)"))`
+  points on 15 July with no loss to follow-up.
+- **Resolved CFR** was biased upward, by up to `r pp(g("MNAR", "2026-07-15", "Resolved (D / (D + R))"))`
+  points. In the simulation this happens because deaths occur and are reported sooner than
+  recoveries, so resolved patients over-represent deaths.
+- **Aalen–Johansen** had absolute bias ≤ `r round(100 * aj_max, 1)` points in every scenario.
+  - Residual downward bias early on comes from deaths not yet reported.
+  - Upward bias under MNAR comes from informative censoring.
+  - Early under MNAR, near-zero bias reflects two opposing errors offsetting each other.
+- **Multiple imputation, as specified,** inherited the resolved CFR's bias, because resolution
+  depended on the outcome and on its timing.
+- **Coverage.** The 95% CIs for the crude and resolved CFRs almost never contained the truth:
+  bias, not variance, dominated their error.
+
+```{r fig-param}
+#| fig-width: 10
+#| fig-height: 5.5
+#| fig-cap: "Sensitivity of estimator bias to the simulation's assumed loss rate and recovery reporting delay (2 December, 100 replicates per cell). SIMULATED data."
+plot_parameter_sensitivity(psens)
+```
+
+Across the sensitivity grid, the Aalen–Johansen estimator's bias stayed within
+`r sprintf("%.1f", 100 * max(abs(psens$bias[psens$mechanism == "MCAR" & psens$estimator == aj])))` points
+under MCAR. Under MNAR it rose to
+`r sprintf("%.1f", 100 * max(psens$bias[psens$mechanism == "MNAR" & psens$estimator == aj]))` points
+at 30% loss. The resolved CFR and multiple imputation were biased upward in every cell, and the
+crude CFR downward in every cell. The ranking of estimators was unchanged.
+
+## 3.5 Subgroups
+
+**Health workers.** As of `r format(hcw_last$data_as_of, "%d %B")`, `r hcw_last$hcw_cases` health
+workers had confirmed infection.
+
+- **Crude CFR:** `r pct(hcw_last$crude_cfr, 0)`, against `r pct(all_last$crude_cfr, 0)` for all cases.
+- **Resolved CFR:** `r pct(hcw_last$resolved_cfr, 0)` against `r pct(all_last$resolved_cfr, 0)`.
+
+Possible explanations include earlier presentation and care, differences in age or health, and
+greater testing of mild infections. The data cannot separate these. Health-worker outcomes were
+not reported by WHO after mid-August.
+
+```{r fig-hcw}
+#| fig-cap: "CFR among health workers vs all confirmed cases."
+plot_hcw_comparison(hcw_cmp)
+```
+
+**Provinces.** On 2 December, the reported crude CFR was:
+
+- Nord-Kivu: `r pct(pv("Nord-Kivu"))` (95% CI `r pct(pv("Nord-Kivu", "cfr_lo"))`–`r pct(pv("Nord-Kivu", "cfr_hi"))`);
+- Ituri: `r pct(pv("Ituri"))` (`r pct(pv("Ituri", "cfr_lo"))`–`r pct(pv("Ituri", "cfr_hi"))`).
+
+Nord-Kivu had a larger share of recently notified cases
+(`r pct(pv("Nord-Kivu", "pct_recent"), 0)` vs `r pct(pv("Ituri", "pct_recent"), 0)`). Recency
+alone would tend to *lower* its crude CFR. Differences in ascertainment, community deaths and
+access to care may also contribute. Recoveries by province were not published, so only crude
+CFRs could be compared.
+
+```{r fig-prov}
+#| fig-width: 9
+#| fig-height: 4.5
+#| fig-cap: "Reported crude CFR by province."
+plot_province_heatmap(prov)
+```
+
+# 4. Discussion
+
+**Main findings.** Throughout this outbreak, roughly one in five confirmed cases had no
+recorded outcome. The CFR therefore depended more on assumptions about those patients than on
+statistical precision: on 2 December, plausible values ranged from about 50% to 72%.
+
+The simulation shows that conventional ratio estimators can be biased by more than
+10 points while reporting narrow confidence intervals. A competing-risks approach, which uses
+each patient's observed follow-up time, performed best. However, it requires patient-level
+data, which is not public.
+
+**Health system and response context.** Several response challenges reported for this outbreak
+plausibly affect outcome ascertainment:
+
+- **Insecurity and displacement** in Ituri, Haut-Uélé and Nord-Kivu, including suspended
+  activities in Bafwasende.[^2][^5]
+- **Contact follow-up of 79–84%,** below the 95% target and lowest in Nord-Kivu.[^2]
+- **Health-worker strikes and delayed payment** of field workers.[^2][^5]
+- **Limited transport, connectivity and laboratory capacity.**[^2]
+
+The high share of community deaths is consistent with late presentation or missed cases.
+However, our data cannot establish which of these mechanisms produced the gaps we observed. A
+practical consequence is that CFR estimates may be least reliable where the response faces
+the greatest constraints.
+
+**Implications for reporting.**
+
+1. State the CFR definition.
+2. Report the share of cases without an outcome, and show a range during active transmission.
+3. Report cumulative community and treatment-centre deaths.
+4. Report confirmed patients in care, using a fixed definition.
+5. Keep reporting subgroup outcomes.
+6. Where line lists exist, estimate CFR with competing-risks methods, with sensitivity analyses
+   for outcome-dependent loss.
+
+**Strengths and limitations.**
+
+*Strengths:*
+
+- the full outbreak period;
+- two independent public sources;
+- row-level source citation;
+- automated validation;
+- a pre-specified simulation with Monte Carlo error reported and its own assumptions tested.
+
+*Limitations:*
+
+- **Data:** hand transcription without double entry, confirmed cases only, an undefined
+  "recovery", a small non-random INSP sample, and an unstable "in isolation" definition.
+- **Simulation:** parameters are assumptions, and conclusions are conditional on the
+  data-generating mechanism.
+- **Interpretation:** links between response gaps and tracking are ecological.
+
+See [Known issues](../documentation/known_issues.md).
+
+# Supplementary material
+
+Validation tables, full simulation results, lag sensitivity and bootstrap checks are in the
+[Supplementary Material](supplementary.qmd).
+
+# Appendix: computational environment
+
+<details>
+<summary>sessionInfo()</summary>
+
+```{r}
+#| echo: false
+sessionInfo()
+```
+
+</details>
+
+# References
+
+[^1]: Ghani AC, et al. Methods for estimating the case fatality ratio for a novel, emerging infectious disease. *Am J Epidemiol*. 2005;162(5):479–486.
+[^2]: World Health Organization. Disease Outbreak News: Ebola disease caused by Bundibugyo virus – Democratic Republic of the Congo (DON632), 4 December 2026.
+[^3]: Akem TE, Oben EC. Detected case growth and outcome heterogeneity during the 2026 Bundibugyo virus disease outbreak in the Democratic Republic of the Congo and Uganda. *BMC Infect Dis*. 2026. doi:10.1186/s12879-026-14440-x.
+[^4]: Morris TP, White IR, Crowther MJ. Using simulation studies to evaluate statistical methods. *Stat Med*. 2019;38(11):2074–2102.
+[^5]: WHO Regional Office for Africa. Bundibugyo virus disease outbreak, Weekly External Situation Report 25 (data as of 7 November 2026).
